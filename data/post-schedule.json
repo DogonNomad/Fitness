@@ -1,0 +1,334 @@
+{
+ "updated": "2026-12-01",
+ "timezone": "UTC−5 (New York / Medellín)",
+ "howItWorks": "Each day the tracker shows tomorrow's full post kits, so you can schedule them the day before.",
+ "cadence": [
+  {
+   "dow": 4,
+   "day": "Launch · Thu Dec 3",
+   "time": "10:00",
+   "what": "Scuba Video 01 (series start) — Instagram + TikTok"
+  },
+  {
+   "dow": 5,
+   "day": "Launch · Fri Dec 4",
+   "time": "10:00",
+   "what": "Scuba Video 02 carousel — Instagram + TikTok · Fitness L-Sit (fitness account 10:00, TikTok 18:00)"
+  },
+  {
+   "dow": 0,
+   "day": "Launch · Sun Dec 6",
+   "time": "10:00",
+   "what": "Scuba Video 03 — 3 Trial Reels (10:00 / 10:30 / 11:00)"
+  },
+  {
+   "dow": 1,
+   "day": "Every Mon",
+   "time": "10:00",
+   "what": "Scuba · next Hook Swap post"
+  },
+  {
+   "dow": 4,
+   "day": "Every Thu",
+   "time": "10:00",
+   "what": "Scuba · next Hook Swap post"
+  },
+  {
+   "dow": 5,
+   "day": "Every Fri",
+   "time": "10:00",
+   "what": "Fitness · weekly L-Sit progress (fitness account) + TikTok 18:00"
+  },
+  {
+   "dow": 0,
+   "day": "Every Sun",
+   "time": "10:00",
+   "what": "Scuba · next Hook Swap post"
+  },
+  {
+   "dow": -1,
+   "day": "~48 h after Trial Reels",
+   "time": "10:00",
+   "what": "Scuba · post the winning hook (full cut) to the feed + TikTok"
+  }
+ ],
+ "notes": [
+  "Times come from Metricool's best-time data for @divewithroland: weekdays peak at 10:00; weekends get about half the reach.",
+  "Instagram carousels can't carry music in the file: add a song from Instagram's library in the app when you post.",
+  "TikTok versions live in a '… - TikTok' folder next to each finished folder.",
+  "Folders: Scuba content is in content/finished/Scuba/instagram/ and …/tiktok/ (same video names in both)."
+ ],
+ "posts": [
+  {
+   "id": "scuba-v01",
+   "date": "2026-12-03",
+   "time": "10:00",
+   "series": "Scuba",
+   "status": "ready",
+   "title": "Video 01 — What scuba diving actually is (carousel) · SERIES START",
+   "summary": "Post 1 of the Hook Swap series, 7 slides. Ends with 'Next: every word you'll hear before you book' (= tomorrow's Video 02).",
+   "platforms": [
+    {
+     "platform": "Instagram",
+     "account": "@divewithroland",
+     "format": "Feed carousel · 7 slides · 4:5",
+     "time": "10:00",
+     "files": "content/finished/Scuba/instagram/Video 01 - What Scuba Diving Actually Is/  (Slide 01 → 07, in order)",
+     "caption": "Scuba diving, in plain words: you carry your own air supply on your back and breathe from it underwater, so you can stay down and explore instead of holding your breath and rushing back up. SCUBA = Self-Contained Underwater Breathing Apparatus. The gear carries the air, you do the relaxing. Not snorkeling (that's the surface). Not freediving (that's one breath). Scuba is slow, weightless travel underwater: a recreational sport, not an extreme one. This is Post 1 of a series rebuilt from zero for total beginners. Next up: every word divers throw at you before you book, translated.\n\nFollow @divewithroland and save this post. It's where the whole series starts.\n\n#scubadiving #learntodive #scuba101 #divemaster #divewithroland",
+     "music": "Add in the Instagram app: a calm instrumental from Instagram's library, volume low.",
+     "steps": [
+      "Upload Slides 01–07 in order (Slide 01 is the cover).",
+      "Paste the caption.",
+      "Add music from Instagram's library.",
+      "Alt text: 'What scuba diving is, explained for beginners.'",
+      "Schedule for 10:00."
+     ]
+    },
+    {
+     "platform": "TikTok",
+     "account": "your TikTok (confirm which account)",
+     "format": "Photo post · 7 slides · 3:4",
+     "time": "10:00",
+     "files": "content/finished/Scuba/tiktok/Video 01 - What Scuba Diving Actually Is/  (Slide 01 → 07)",
+     "caption": "What scuba diving actually is, in 7 slides 🤿 Breathing underwater with your air on your back. Not snorkeling, not freediving, not extreme. Part 1 of a beginner series from a Divemaster.\n\n#scubadiving #learntodive #scuba101 #scubatok #divemaster",
+     "title": "What scuba diving actually is",
+     "music": "Pick a sound in TikTok, low volume.",
+     "steps": [
+      "TikTok Studio → Upload → Photos, add Slides 01–07 in order.",
+      "Title + caption.",
+      "Add a sound.",
+      "Schedule for 10:00."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fit-lsit-w02",
+   "date": "2026-12-04",
+   "time": "10:00",
+   "series": "Fitness",
+   "status": "ready",
+   "title": "L-Sit Week 02 — progress Reel",
+   "summary": "Weekly progress: warm-up drills → single-leg L-Sit on parallettes → Week 1 vs Week 2 split.",
+   "platforms": [
+    {
+     "platform": "Instagram",
+     "account": "your fitness account (not @divewithroland)",
+     "format": "Reel · 31 s · 9:16",
+     "time": "10:00",
+     "files": "content/finished/Fitness/L-Sit Week 02/L-Sit Week 02 - Full.mp4",
+     "caption": "Training for the L-Sit — Week 2.\nWeek 1: still working it on the floor. Week 2: one leg up on the parallettes.\n\nToday's session: band pass-throughs, hip flexor reach, straddle fold, lying leg raises, V-hold, compression lifts, parallette leans, tuck hold.\n\nSave it if you're chasing your first L-Sit. Week 3 next.\n\n#lsit #calisthenics #calisthenicsprogress #bodyweighttraining #compressionstrength",
+     "music": "Already in the video ('lost in the fire (instrumental)', Edits library). Don't add more.",
+     "steps": [
+      "Switch to the fitness account.",
+      "Upload the Full cut as a Reel; cover = first frame (hook text).",
+      "Paste the caption.",
+      "Schedule for 10:00."
+     ]
+    },
+    {
+     "platform": "Instagram",
+     "account": "your fitness account",
+     "format": "Trial Reel · 10 s · 9:16",
+     "time": "12:00",
+     "files": "content/finished/Fitness/L-Sit Week 02/L-Sit Week 02 - Trial 10s.mp4",
+     "caption": "Week 1 vs Week 2 of L-Sit training. One leg up. Week 3 next.\n\n#lsit #calisthenics #calisthenicsprogress",
+     "music": "Already in the video.",
+     "steps": [
+      "Upload as a Reel and turn on 'Trial' (shows to non-followers first).",
+      "Turn OFF auto-share; you'll judge it yourself.",
+      "Schedule for 12:00."
+     ]
+    },
+    {
+     "platform": "TikTok",
+     "account": "your TikTok (confirm which account)",
+     "format": "Video · 31 s · 9:16",
+     "time": "18:00",
+     "files": "content/finished/Fitness/L-Sit Week 02 - TikTok/L-Sit Week 02 - TikTok (no music).mp4",
+     "caption": "L-Sit progress: Week 1 → Week 2. One leg up 🦵 Full warm-up + compression routine in the video. Week 3 next — follow along.\n\n#lsit #calisthenics #calisthenicsprogress #fitnessjourney #bodyweighttraining",
+     "music": "Add a TikTok sound in the app. This file has no music on purpose (the Edits track is licensed for Instagram only); the SFX are kept.",
+     "steps": [
+      "Upload the TikTok file.",
+      "Add a sound, then lower its volume so the whooshes still come through.",
+      "Paste the caption.",
+      "Schedule for 18:00 (Video 02 goes out on TikTok at 10:00)."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "scuba-v02",
+   "date": "2026-12-04",
+   "time": "10:00",
+   "series": "Scuba",
+   "status": "ready",
+   "title": "Video 02 — The words you'll hear before you book (glossary carousel)",
+   "summary": "Post 2, 7 slides, Version D (buoy cover, divers inside). Ends with 'Next Thursday: the gear' (= Video 05 on Thu Dec 10).",
+   "platforms": [
+    {
+     "platform": "Instagram",
+     "account": "@divewithroland",
+     "format": "Feed carousel · 7 slides · 4:5",
+     "time": "10:00",
+     "files": "content/finished/Scuba/instagram/Video 02 - The Words You'll Hear Before You Book, Translated/Version D - Buoy cover, divers inside/  (Slide 01 → 07, in order)",
+     "caption": "Nobody hands beginners a dictionary, so I made one. Try dive, buddy, descend, ascend, equalizing, depth, certification, instructor vs divemaster, shore vs boat — every word this series will ever use, defined the first time it appears, in plain words. Save this carousel and re-read it whenever a diving word stops you. Next week (Stage 1, Week 2): what a first dive actually feels like from shop to surface — and the equipment, named piece by piece.\n\nSave this glossary — it's the dictionary for the whole series.\n\n#scubadiving #learntodive #scubadiver #divemaster #scubaforbeginners",
+     "music": "Add in the Instagram app: search the library for a calm instrumental (e.g. 'ocean ambient' or 'lofi'), volume low.",
+     "steps": [
+      "Upload Slides 01–07 in order (Slide 01 is the cover).",
+      "Paste the caption.",
+      "Add music from Instagram's library.",
+      "Alt text: 'Scuba glossary for beginners, slide by slide.'",
+      "Schedule for 10:00 (Advanced settings → Schedule) or post at 10:00."
+     ]
+    },
+    {
+     "platform": "TikTok",
+     "account": "your TikTok (confirm which account)",
+     "format": "Photo post · 7 slides · 3:4",
+     "time": "10:00",
+     "files": "content/finished/Scuba/tiktok/Video 02 - The Words You'll Hear Before You Book, Translated/  (Slide 01 → 07)",
+     "caption": "Divers talk in code. Here's the translation 🤿 Try dive, buddy, equalizing, certification, instructor vs divemaster — plain English, from a Divemaster. Save it before you book your first dive.\n\n#scubadiving #learntodive #scubatok #divemaster #scubabeginner",
+     "title": "Scuba words, translated",
+     "music": "Pick a sound in TikTok (trending or 'Royalty-free sounds'), low volume.",
+     "steps": [
+      "TikTok Studio → Upload → Photos, add Slides 01–07 in order.",
+      "Title: 'Scuba words, translated'. Paste the caption.",
+      "Add a sound.",
+      "Schedule for 10:00."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "scuba-v03-trials",
+   "date": "2026-12-06",
+   "time": "10:00",
+   "series": "Scuba",
+   "status": "ready",
+   "title": "Video 03 — My first dive stung me (3 Trial Reels)",
+   "summary": "Hook Swap test: three hooks, same story. Trial Reels only reach non-followers.",
+   "platforms": [
+    {
+     "platform": "Instagram",
+     "account": "@divewithroland",
+     "format": "Trial Reel · Hook A · 45 s",
+     "time": "10:00",
+     "files": "content/finished/Scuba/instagram/Video 03 - My First Dive Stung Me, My Second Dive Hooked Me/Trial Cuts/Video 03 - Hook A (Trial).mp4",
+     "caption": "Wonder + a sting + one calm buddy in a Mexican lake. That's the whole origin story.\nNobody starts as the calm diver. Calm is trained — that's literally why I became a Divemaster.\nTell me in the comments: what hooked you on the idea of diving?\n\nComment what hooked YOU — a film, a trip, a person? Best answers get answered on camera next Sunday.\n\n#scubadiving #firstdive #divemaster #scubalife #learntodive",
+     "music": "Already in the video.",
+     "steps": [
+      "Upload as a Reel → turn on Trial.",
+      "Turn OFF auto-share.",
+      "Schedule for 10:00."
+     ]
+    },
+    {
+     "platform": "Instagram",
+     "account": "@divewithroland",
+     "format": "Trial Reel · Hook B · 47 s",
+     "time": "10:30",
+     "files": "content/finished/Scuba/instagram/Video 03 - My First Dive Stung Me, My Second Dive Hooked Me/Trial Cuts/Video 03 - Hook B (Trial).mp4",
+     "caption": "Wonder + a sting + one calm buddy in a Mexican lake. That's the whole origin story.\nNobody starts as the calm diver. Calm is trained — that's literally why I became a Divemaster.\nTell me in the comments: what hooked you on the idea of diving?\n\nComment what hooked YOU — a film, a trip, a person? Best answers get answered on camera next Sunday.\n\n#scubadiving #firstdive #divemaster #scubalife #learntodive",
+     "music": "Already in the video.",
+     "steps": [
+      "Same as Hook A.",
+      "Schedule for 10:30."
+     ]
+    },
+    {
+     "platform": "Instagram",
+     "account": "@divewithroland",
+     "format": "Trial Reel · Hook C · 47 s",
+     "time": "11:00",
+     "files": "content/finished/Scuba/instagram/Video 03 - My First Dive Stung Me, My Second Dive Hooked Me/Trial Cuts/Video 03 - Hook C (Trial).mp4",
+     "caption": "Wonder + a sting + one calm buddy in a Mexican lake. That's the whole origin story.\nNobody starts as the calm diver. Calm is trained — that's literally why I became a Divemaster.\nTell me in the comments: what hooked you on the idea of diving?\n\nComment what hooked YOU — a film, a trip, a person? Best answers get answered on camera next Sunday.\n\n#scubadiving #firstdive #divemaster #scubalife #learntodive",
+     "music": "Already in the video.",
+     "steps": [
+      "Same as Hook A.",
+      "Schedule for 11:00."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "scuba-v04",
+   "date": "2026-12-07",
+   "time": "10:00",
+   "series": "Scuba",
+   "status": "not-produced",
+   "title": "Video 04 — What to expect on your first dive, start to finish",
+   "summary": "Hook Swap Week 2 · Bench. Not filmed/edited yet — needs the body + hook takes.",
+   "platforms": []
+  },
+  {
+   "id": "scuba-v03-winner",
+   "date": "2026-12-09",
+   "time": "10:00",
+   "series": "Scuba",
+   "status": "decide",
+   "title": "Video 03 — post the winning hook (feed + TikTok)",
+   "summary": "Judge the 3 Trial Reels Tuesday evening: 1) average watch time and % past 3 s, 2) comments, 3) saves/shares. The winner's FULL cut goes to the feed and TikTok.",
+   "platforms": [
+    {
+     "platform": "Instagram",
+     "account": "@divewithroland",
+     "format": "Reel · winner's full cut · 74–81 s",
+     "time": "10:00",
+     "files": "content/finished/Scuba/instagram/Video 03 - My First Dive Stung Me, My Second Dive Hooked Me/Video 03 - Hook [winner].mp4",
+     "caption": "Wonder + a sting + one calm buddy in a Mexican lake. That's the whole origin story.\nNobody starts as the calm diver. Calm is trained — that's literally why I became a Divemaster.\nTell me in the comments: what hooked you on the idea of diving?\n\nComment what hooked YOU — a film, a trip, a person? Best answers get answered on camera next Sunday.\n\n#scubadiving #firstdive #divemaster #scubalife #learntodive",
+     "music": "Already in the video.",
+     "steps": [
+      "Tuesday evening: compare the 3 Trial Reels in Insights.",
+      "Upload the winner's full cut as a normal Reel.",
+      "Schedule for 10:00."
+     ]
+    },
+    {
+     "platform": "TikTok",
+     "account": "your TikTok (confirm which account)",
+     "format": "Video · winner's full cut",
+     "time": "10:00",
+     "files": "content/finished/Scuba/tiktok/Video 03 - My First Dive Stung Me, My Second Dive Hooked Me/Video 03 - Hook [winner] - TikTok.mp4",
+     "caption": "My first dive ended with a sea urchin sting. 250 dives later, I'm a Divemaster. Here's why I came back 🤿 What hooked YOU on diving?\n\n#scubadiving #firstdive #scubatok #divemaster #storytime",
+     "music": "Keep the video's audio if your Epidemic Sound plan covers TikTok; if not, mute it and add a TikTok sound.",
+     "steps": [
+      "Upload the winner.",
+      "Paste the caption.",
+      "Schedule for 10:00."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "scuba-v05",
+   "date": "2026-12-10",
+   "time": "10:00",
+   "series": "Scuba",
+   "status": "not-produced",
+   "title": "Video 05 — Everything a diver wears and carries, named simply",
+   "summary": "Hook Swap Week 2 · Carousel (Video 02's slide 7 promises this for 'next Thursday'). Not made yet.",
+   "platforms": []
+  },
+  {
+   "id": "fit-lsit-w03",
+   "date": "2026-12-11",
+   "time": "10:00",
+   "series": "Fitness",
+   "status": "not-produced",
+   "title": "L-Sit Week 03 — progress Reel",
+   "summary": "Needs this week's L-Sit footage. Same format as Week 02 + a Week 1 vs Week 3 split.",
+   "platforms": []
+  },
+  {
+   "id": "scuba-v06",
+   "date": "2026-12-13",
+   "time": "10:00",
+   "series": "Scuba",
+   "status": "not-produced",
+   "title": "Video 06 — Why you use each piece",
+   "summary": "Hook Swap Week 2 · Bench. Not filmed/edited yet.",
+   "platforms": []
+  }
+ ]
+}
