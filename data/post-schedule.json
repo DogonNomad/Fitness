@@ -4,59 +4,42 @@
  "howItWorks": "Each day the tracker shows tomorrow's full post kits, so you can schedule them the day before.",
  "cadence": [
   {
-   "dow": 4,
-   "day": "Launch · Thu Dec 3",
+   "day": "Sun · Tue · Thu",
    "time": "10:00",
-   "what": "Scuba Video 01 (series start) — Instagram + TikTok"
+   "what": "Scuba — the Hook Swap series, in script order"
   },
   {
-   "dow": 5,
-   "day": "Launch · Fri Dec 4",
+   "day": "Mon · Fri",
    "time": "10:00",
-   "what": "Scuba Video 02 carousel — Instagram + TikTok · Fitness L-Sit (fitness account 10:00, TikTok 18:00)"
+   "what": "Fitness — L-Sit progress (weekly), pistol tutorials, gym highlights"
   },
   {
-   "dow": 0,
-   "day": "Launch · Sun Dec 6",
+   "day": "Wed",
    "time": "10:00",
-   "what": "Scuba Video 03 — 3 Trial Reels (10:00 / 10:30 / 11:00)"
+   "what": "Apnea — weekly breath-hold episode"
   },
   {
-   "dow": 1,
-   "day": "Every Mon",
-   "time": "10:00",
-   "what": "Scuba · next Hook Swap post"
+   "day": "Sat",
+   "time": "—",
+   "what": "No feed post — stories only (week recap + question box)"
   },
   {
-   "dow": 4,
-   "day": "Every Thu",
-   "time": "10:00",
-   "what": "Scuba · next Hook Swap post"
+   "day": "Every day",
+   "time": "10:30 / 18:00",
+   "what": "Stories: share the day's post, then one behind-the-scenes or training frame"
   },
   {
-   "dow": 5,
-   "day": "Every Fri",
+   "day": "Trial Reels",
    "time": "10:00",
-   "what": "Fitness · weekly L-Sit progress (fitness account) + TikTok 18:00"
-  },
-  {
-   "dow": 0,
-   "day": "Every Sun",
-   "time": "10:00",
-   "what": "Scuba · next Hook Swap post"
-  },
-  {
-   "dow": -1,
-   "day": "~48 h after Trial Reels",
-   "time": "10:00",
-   "what": "Scuba · post the winning hook (full cut) to the feed + TikTok"
+   "what": "Hook / music tests go out ~2 days before their feed slot; they only reach non-followers, so they don't crowd your page. The winner fills the feed slot."
   }
  ],
  "notes": [
-  "Times come from Metricool's best-time data for @divewithroland: weekdays peak at 10:00; weekends get about half the reach.",
+  "One feed post a day at most, and none on Saturday, so the page never floods. Stories carry the daily presence.",
+  "Times come from Metricool's best-time data for @divewithroland: weekdays peak at 10:00, evenings around 18:00.",
   "Instagram carousels can't carry music in the file: add a song from Instagram's library in the app when you post.",
-  "TikTok versions live in a '… - TikTok' folder next to each finished folder.",
-  "Folders: Scuba content is in content/finished/Scuba/instagram/ and …/tiktok/ (same video names in both)."
+  "TikTok versions: Scuba in content/finished/Scuba/tiktok/; Fitness and Apnea in a '… - TikTok' folder next to each finished folder.",
+  "Fitness posts are set to your fitness account. If they should go on @divewithroland instead, the calendar stays the same — only the account changes."
  ],
  "posts": [
   {
@@ -66,7 +49,7 @@
    "series": "Scuba",
    "status": "ready",
    "title": "Video 01 — What scuba diving actually is (carousel) · SERIES START",
-   "summary": "Post 1 of the Hook Swap series, 7 slides. Ends with 'Next: every word you'll hear before you book' (= tomorrow's Video 02).",
+   "summary": "Post 1 of the Hook Swap series, 7 slides. Ends with 'Next: every word you'll hear before you book' (= Video 02 on Sunday).",
    "platforms": [
     {
      "platform": "Instagram",
@@ -144,7 +127,7 @@
      "platform": "TikTok",
      "account": "your TikTok (confirm which account)",
      "format": "Video · 31 s · 9:16",
-     "time": "18:00",
+     "time": "10:00",
      "files": "content/finished/Fitness/L-Sit Week 02 - TikTok/L-Sit Week 02 - TikTok (no music).mp4",
      "caption": "L-Sit progress: Week 1 → Week 2. One leg up 🦵 Full warm-up + compression routine in the video. Week 3 next — follow along.\n\n#lsit #calisthenics #calisthenicsprogress #fitnessjourney #bodyweighttraining",
      "music": "Add a TikTok sound in the app. This file has no music on purpose (the Edits track is licensed for Instagram only); the SFX are kept.",
@@ -152,49 +135,6 @@
       "Upload the TikTok file.",
       "Add a sound, then lower its volume so the whooshes still come through.",
       "Paste the caption.",
-      "Schedule for 18:00 (Video 02 goes out on TikTok at 10:00)."
-     ]
-    }
-   ]
-  },
-  {
-   "id": "scuba-v02",
-   "date": "2026-12-04",
-   "time": "10:00",
-   "series": "Scuba",
-   "status": "ready",
-   "title": "Video 02 — The words you'll hear before you book (glossary carousel)",
-   "summary": "Post 2, 7 slides, Version D (buoy cover, divers inside). Ends with 'Next Thursday: the gear' (= Video 05 on Thu Dec 10).",
-   "platforms": [
-    {
-     "platform": "Instagram",
-     "account": "@divewithroland",
-     "format": "Feed carousel · 7 slides · 4:5",
-     "time": "10:00",
-     "files": "content/finished/Scuba/instagram/Video 02 - The Words You'll Hear Before You Book, Translated/Version D - Buoy cover, divers inside/  (Slide 01 → 07, in order)",
-     "caption": "Nobody hands beginners a dictionary, so I made one. Try dive, buddy, descend, ascend, equalizing, depth, certification, instructor vs divemaster, shore vs boat — every word this series will ever use, defined the first time it appears, in plain words. Save this carousel and re-read it whenever a diving word stops you. Next week (Stage 1, Week 2): what a first dive actually feels like from shop to surface — and the equipment, named piece by piece.\n\nSave this glossary — it's the dictionary for the whole series.\n\n#scubadiving #learntodive #scubadiver #divemaster #scubaforbeginners",
-     "music": "Add in the Instagram app: search the library for a calm instrumental (e.g. 'ocean ambient' or 'lofi'), volume low.",
-     "steps": [
-      "Upload Slides 01–07 in order (Slide 01 is the cover).",
-      "Paste the caption.",
-      "Add music from Instagram's library.",
-      "Alt text: 'Scuba glossary for beginners, slide by slide.'",
-      "Schedule for 10:00 (Advanced settings → Schedule) or post at 10:00."
-     ]
-    },
-    {
-     "platform": "TikTok",
-     "account": "your TikTok (confirm which account)",
-     "format": "Photo post · 7 slides · 3:4",
-     "time": "10:00",
-     "files": "content/finished/Scuba/tiktok/Video 02 - The Words You'll Hear Before You Book, Translated/  (Slide 01 → 07)",
-     "caption": "Divers talk in code. Here's the translation 🤿 Try dive, buddy, equalizing, certification, instructor vs divemaster — plain English, from a Divemaster. Save it before you book your first dive.\n\n#scubadiving #learntodive #scubatok #divemaster #scubabeginner",
-     "title": "Scuba words, translated",
-     "music": "Pick a sound in TikTok (trending or 'Royalty-free sounds'), low volume.",
-     "steps": [
-      "TikTok Studio → Upload → Photos, add Slides 01–07 in order.",
-      "Title: 'Scuba words, translated'. Paste the caption.",
-      "Add a sound.",
       "Schedule for 10:00."
      ]
     }
@@ -202,12 +142,12 @@
   },
   {
    "id": "scuba-v03-trials",
-   "date": "2026-12-06",
+   "date": "2026-12-05",
    "time": "10:00",
    "series": "Scuba",
    "status": "ready",
-   "title": "Video 03 — My first dive stung me (3 Trial Reels)",
-   "summary": "Hook Swap test: three hooks, same story. Trial Reels only reach non-followers.",
+   "title": "Video 03 — Trial Reels: 3 hooks (non-followers only)",
+   "summary": "Hook Swap test for Tuesday's feed post. Trial Reels don't appear on your profile grid, so Saturday stays a no-feed day.",
    "platforms": [
     {
      "platform": "Instagram",
@@ -249,26 +189,109 @@
       "Schedule for 11:00."
      ]
     }
+   ],
+   "kind": "trial"
+  },
+  {
+   "id": "scuba-v02",
+   "date": "2026-12-06",
+   "time": "10:00",
+   "series": "Scuba",
+   "status": "ready",
+   "title": "Video 02 — The words you'll hear before you book (glossary carousel)",
+   "summary": "Post 2, 7 slides, Version D (buoy cover, divers inside). Slide 7 now ends 'Coming up: the gear, piece by piece.'",
+   "platforms": [
+    {
+     "platform": "Instagram",
+     "account": "@divewithroland",
+     "format": "Feed carousel · 7 slides · 4:5",
+     "time": "10:00",
+     "files": "content/finished/Scuba/instagram/Video 02 - The Words You'll Hear Before You Book, Translated/Version D - Buoy cover, divers inside/  (Slide 01 → 07, in order)",
+     "caption": "Nobody hands beginners a dictionary, so I made one. Try dive, buddy, descend, ascend, equalizing, depth, certification, instructor vs divemaster, shore vs boat — every word this series will ever use, defined the first time it appears, in plain words. Save this carousel and re-read it whenever a diving word stops you. Coming up: what a first dive actually feels like from shop to surface — and the equipment, named piece by piece.\n\nSave this glossary — it's the dictionary for the whole series.\n\n#scubadiving #learntodive #scubadiver #divemaster #scubaforbeginners",
+     "music": "Add in the Instagram app: search the library for a calm instrumental (e.g. 'ocean ambient' or 'lofi'), volume low.",
+     "steps": [
+      "Upload Slides 01–07 in order (Slide 01 is the cover).",
+      "Paste the caption.",
+      "Add music from Instagram's library.",
+      "Alt text: 'Scuba glossary for beginners, slide by slide.'",
+      "Schedule for 10:00 (Advanced settings → Schedule) or post at 10:00."
+     ]
+    },
+    {
+     "platform": "TikTok",
+     "account": "your TikTok (confirm which account)",
+     "format": "Photo post · 7 slides · 3:4",
+     "time": "10:00",
+     "files": "content/finished/Scuba/tiktok/Video 02 - The Words You'll Hear Before You Book, Translated/  (Slide 01 → 07)",
+     "caption": "Divers talk in code. Here's the translation 🤿 Try dive, buddy, equalizing, certification, instructor vs divemaster — plain English, from a Divemaster. Save it before you book your first dive.\n\n#scubadiving #learntodive #scubatok #divemaster #scubabeginner",
+     "title": "Scuba words, translated",
+     "music": "Pick a sound in TikTok (trending or 'Royalty-free sounds'), low volume.",
+     "steps": [
+      "TikTok Studio → Upload → Photos, add Slides 01–07 in order.",
+      "Title: 'Scuba words, translated'. Paste the caption.",
+      "Add a sound.",
+      "Schedule for 10:00."
+     ]
+    }
    ]
   },
   {
-   "id": "scuba-v04",
+   "id": "apnea-ep01-trials",
    "date": "2026-12-07",
    "time": "10:00",
-   "series": "Scuba",
+   "series": "Apnea",
+   "status": "ready",
+   "title": "Apnea Ep 01 — Trial Reels: 2 music versions (non-followers only)",
+   "summary": "Music test for Wednesday's episode: V1 'Conscious' vs V2 'Cadence', same 40 s trial cut. Spanish voiceover, English captions on screen.",
+   "platforms": [
+    {
+     "platform": "Instagram",
+     "account": "@divewithroland",
+     "format": "Trial Reel · V1 Conscious · 40 s",
+     "time": "10:00",
+     "files": "content/finished/Apnea Series/Episode 01 - Fifteen Seconds/Trial Cuts/Episode 01 - Fifteen Seconds (V1 - Conscious) (Trial).mp4",
+     "caption": "Five years ago, I could only hold my breath for fifteen seconds. Pools, the ocean, whenever I could — no plan, no structure, just trying again and again. And little by little, the number moved.\n\nThis series is that journey, one dive at a time. Every video starts when I go under and ends when I surface. No tank. No bubbles. Just the clock.\n\nEpisode 1. How long do you think you can hold your breath? Guess in the comments 👇\n\n#freediving #apnea #breathhold #freedivingtraining #divewithroland",
+     "music": "Already in the video.",
+     "steps": [
+      "Upload as a Reel → turn on Trial.",
+      "Turn OFF auto-share.",
+      "Schedule for 10:00."
+     ]
+    },
+    {
+     "platform": "Instagram",
+     "account": "@divewithroland",
+     "format": "Trial Reel · V2 Cadence · 40 s",
+     "time": "10:30",
+     "files": "content/finished/Apnea Series/Episode 01 - Fifteen Seconds/Trial Cuts/Episode 01 - Fifteen Seconds (V2 - Cadence) (Trial).mp4",
+     "caption": "Five years ago, I could only hold my breath for fifteen seconds. Pools, the ocean, whenever I could — no plan, no structure, just trying again and again. And little by little, the number moved.\n\nThis series is that journey, one dive at a time. Every video starts when I go under and ends when I surface. No tank. No bubbles. Just the clock.\n\nEpisode 1. How long do you think you can hold your breath? Guess in the comments 👇\n\n#freediving #apnea #breathhold #freedivingtraining #divewithroland",
+     "music": "Already in the video.",
+     "steps": [
+      "Same as V1.",
+      "Schedule for 10:30."
+     ]
+    }
+   ],
+   "kind": "trial"
+  },
+  {
+   "id": "fit-mon-1207",
+   "date": "2026-12-07",
+   "time": "10:00",
+   "series": "Fitness",
    "status": "not-produced",
-   "title": "Video 04 — What to expect on your first dive, start to finish",
-   "summary": "Hook Swap Week 2 · Bench. Not filmed/edited yet — needs the body + hook takes.",
+   "title": "Fitness — gym highlights or pistol-squat tutorial",
+   "summary": "Monday fitness slot. Raw Gym Day 1 footage (5 clips, ~20 min) is ready to edit; a pistol-squat warm-up tutorial is the other option.",
    "platforms": []
   },
   {
    "id": "scuba-v03-winner",
-   "date": "2026-12-09",
+   "date": "2026-12-08",
    "time": "10:00",
    "series": "Scuba",
    "status": "decide",
    "title": "Video 03 — post the winning hook (feed + TikTok)",
-   "summary": "Judge the 3 Trial Reels Tuesday evening: 1) average watch time and % past 3 s, 2) comments, 3) saves/shares. The winner's FULL cut goes to the feed and TikTok.",
+   "summary": "Judge the 3 Trial Reels Monday evening (~56 h): 1) average watch time and % past 3 s, 2) comments, 3) saves/shares. Post the winner's FULL cut to the feed and TikTok.",
    "platforms": [
     {
      "platform": "Instagram",
@@ -279,7 +302,7 @@
      "caption": "Wonder + a sting + one calm buddy in a Mexican lake. That's the whole origin story.\nNobody starts as the calm diver. Calm is trained — that's literally why I became a Divemaster.\nTell me in the comments: what hooked you on the idea of diving?\n\nComment what hooked YOU — a film, a trip, a person? Best answers get answered on camera next Sunday.\n\n#scubadiving #firstdive #divemaster #scubalife #learntodive",
      "music": "Already in the video.",
      "steps": [
-      "Tuesday evening: compare the 3 Trial Reels in Insights.",
+      "Monday evening: compare the 3 Trial Reels in Insights.",
       "Upload the winner's full cut as a normal Reel.",
       "Schedule for 10:00."
      ]
@@ -301,13 +324,52 @@
    ]
   },
   {
-   "id": "scuba-v05",
+   "id": "apnea-ep01",
+   "date": "2026-12-09",
+   "time": "10:00",
+   "series": "Apnea",
+   "status": "decide",
+   "title": "Apnea Ep 01 — Fifteen Seconds (winning music version, full)",
+   "summary": "Judge the 2 Trial Reels Tuesday evening (watch time first, then comments). Post the winner's full 1:55 episode.",
+   "platforms": [
+    {
+     "platform": "Instagram",
+     "account": "@divewithroland",
+     "format": "Reel · 1:55 · 9:16",
+     "time": "10:00",
+     "files": "content/finished/Apnea Series/Episode 01 - Fifteen Seconds/Episode 01 - Fifteen Seconds (V1 - Conscious | V2 - Cadence — the winner).mp4",
+     "caption": "Five years ago, I could only hold my breath for fifteen seconds. Pools, the ocean, whenever I could — no plan, no structure, just trying again and again. And little by little, the number moved.\n\nThis series is that journey, one dive at a time. Every video starts when I go under and ends when I surface. No tank. No bubbles. Just the clock.\n\nEpisode 1. How long do you think you can hold your breath? Guess in the comments 👇\n\n#freediving #apnea #breathhold #freedivingtraining #divewithroland",
+     "music": "Already in the video (Epidemic Sound).",
+     "steps": [
+      "Tuesday evening: compare the 2 Trial Reels in Insights.",
+      "Upload the winner's full episode as a Reel.",
+      "Schedule for 10:00."
+     ]
+    },
+    {
+     "platform": "TikTok",
+     "account": "your TikTok (confirm which account)",
+     "format": "Video · 1:55",
+     "time": "10:00",
+     "files": "content/finished/Apnea Series/Episode 01 - Fifteen Seconds - TikTok/Episode 01 - Fifteen Seconds (winner) - TikTok.mp4",
+     "caption": "Five years ago I could hold my breath for 15 seconds ⏱️ This series is the journey, one dive at a time. No tank, no bubbles, just the clock. How long can you hold yours?\n\n#freediving #apnea #breathhold #freedivetok #underwater",
+     "music": "Epidemic Sound track — keep it if your Epidemic plan covers TikTok; if not, mute it and add a TikTok sound.",
+     "steps": [
+      "Upload the winner.",
+      "Paste the caption.",
+      "Schedule for 10:00."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "scuba-v04",
    "date": "2026-12-10",
    "time": "10:00",
    "series": "Scuba",
    "status": "not-produced",
-   "title": "Video 05 — Everything a diver wears and carries, named simply",
-   "summary": "Hook Swap Week 2 · Carousel (Video 02's slide 7 promises this for 'next Thursday'). Not made yet.",
+   "title": "Video 04 — What to expect on your first dive, start to finish",
+   "summary": "Hook Swap Week 2 · Bench. Not filmed/edited yet. For the Hook Swap test, its Trial Reels go out Tue Dec 8.",
    "platforms": []
   },
   {
@@ -321,14 +383,116 @@
    "platforms": []
   },
   {
-   "id": "scuba-v06",
+   "id": "scuba-v05",
    "date": "2026-12-13",
+   "time": "10:00",
+   "series": "Scuba",
+   "status": "not-produced",
+   "title": "Video 05 — Everything a diver wears and carries, named simply",
+   "summary": "Hook Swap Week 2 · Carousel — the 'gear, piece by piece' post Video 02 promises. Not made yet.",
+   "platforms": []
+  },
+  {
+   "id": "fit-mon-1214",
+   "date": "2026-12-14",
+   "time": "10:00",
+   "series": "Fitness",
+   "status": "not-produced",
+   "title": "Fitness — Monday slot",
+   "summary": "Pistol-squat tutorial, gym highlights, or a calisthenics skill clip.",
+   "platforms": []
+  },
+  {
+   "id": "scuba-v06",
+   "date": "2026-12-15",
    "time": "10:00",
    "series": "Scuba",
    "status": "not-produced",
    "title": "Video 06 — Why you use each piece",
    "summary": "Hook Swap Week 2 · Bench. Not filmed/edited yet.",
    "platforms": []
+  },
+  {
+   "id": "apnea-ep02",
+   "date": "2026-12-16",
+   "time": "10:00",
+   "series": "Apnea",
+   "status": "not-produced",
+   "title": "Apnea Ep 02",
+   "summary": "Next breath-hold episode (scripts coming).",
+   "platforms": []
+  }
+ ],
+ "week": [
+  {
+   "dow": 0,
+   "day": "Sun",
+   "theme": "Scuba",
+   "feed": "Scuba · Hook Swap series post (10:00)",
+   "stories": [
+    "10:30 · Share today's post to your Story + a question sticker ('What do you want to learn next?')",
+    "18:00 · One behind-the-scenes frame from the shoot or the water"
+   ]
+  },
+  {
+   "dow": 1,
+   "day": "Mon",
+   "theme": "Fitness",
+   "feed": "Fitness · L-Sit progress, pistol-squat tutorial or gym highlights (10:00)",
+   "stories": [
+    "10:30 · Share today's post to your Story",
+    "18:00 · 10–15 s clip from today's training (a set, a hold, the warm-up)"
+   ]
+  },
+  {
+   "dow": 2,
+   "day": "Tue",
+   "theme": "Scuba",
+   "feed": "Scuba · Hook Swap series post (10:00)",
+   "stories": [
+    "10:30 · Share today's post to your Story + a quiz sticker on one fact from it",
+    "18:00 · Behind-the-scenes or a dive memory photo"
+   ]
+  },
+  {
+   "dow": 3,
+   "day": "Wed",
+   "theme": "Apnea",
+   "feed": "Apnea · weekly breath-hold episode (10:00)",
+   "stories": [
+    "10:30 · Share today's episode to your Story",
+    "18:00 · Your number this week (hold time) + a slider sticker 'How long can you hold yours?'"
+   ]
+  },
+  {
+   "dow": 4,
+   "day": "Thu",
+   "theme": "Scuba",
+   "feed": "Scuba · Hook Swap series post (10:00)",
+   "stories": [
+    "10:30 · Share today's post to your Story + a poll sticker",
+    "18:00 · Behind-the-scenes frame"
+   ]
+  },
+  {
+   "dow": 5,
+   "day": "Fri",
+   "theme": "Fitness",
+   "feed": "Fitness · weekly progress post (10:00)",
+   "stories": [
+    "10:30 · Share today's post to your Story",
+    "18:00 · Training clip or the week's best set"
+   ]
+  },
+  {
+   "dow": 6,
+   "day": "Sat",
+   "theme": "Stories only",
+   "feed": "No feed post (rest day for the grid)",
+   "stories": [
+    "11:00 · Week recap: 3–5 frames (this week's posts + one personal moment)",
+    "18:00 · Question box: 'Ask me anything about diving or training' (answers feed next week's content)"
+   ]
   }
  ]
 }
