@@ -1961,10 +1961,10 @@
 
   /* ===== Mobile: cards 25% narrower, centered, so there is page margin to scroll the page itself ===== */
   @media (max-width: 720px) {
-    main .card, .card { width: 75% !important; margin-left: auto !important; margin-right: auto !important; box-sizing: border-box; }
+    main .card, .card { width: calc(75% + 19px) !important; margin-left: auto !important; margin-right: auto !important; box-sizing: border-box; }
     .scroll-grid { overscroll-behavior-y: auto; }
   }
-  html.force-mobile main .card, html.force-mobile .card { width: 75% !important; margin-left: auto !important; margin-right: auto !important; box-sizing: border-box; }
+  html.force-mobile main .card, html.force-mobile .card { width: calc(75% + 19px) !important; margin-left: auto !important; margin-right: auto !important; box-sizing: border-box; }
 
   /* ===== Tiles pulled to the card edges: left tile flush under the header, right tile flush right ===== */
   #fitnessGrid,
@@ -2073,6 +2073,26 @@
   .pk-rhythm li { margin: 2px 0; }
   :root[data-theme="day"] .pk-post, :root[data-theme="day"] .pk-day { background: rgba(255,255,255,0.6); }
   :root[data-theme="day"] .pk-path, :root[data-theme="day"] .pk-caption { background: rgba(0,0,0,0.05); }
+
+  /* Post brief: collapsible toggle tile */
+  .pk-head { cursor: pointer; user-select: none; }
+  .pk-head .pk-chev { margin-left: auto; font-size: 13px; color: var(--ink-dim); transition: transform 200ms var(--ease-out, ease); }
+  .pk-card.pk-open .pk-head .pk-chev { transform: rotate(180deg); }
+  .pk-head:focus-visible { outline: 2px solid var(--content); outline-offset: 3px; border-radius: 6px; }
+  .pk-summary-box { padding: 0 4px; }
+  .pk-card.pk-open .pk-summary-box { display: none; }
+  .pk-sum-meta { font-size: 11.5px; color: var(--ink-dim); margin: 0 0 4px; line-height: 1.35; }
+  .pk-sum-item { display: grid; grid-template-columns: auto 1fr; gap: 1px 8px; align-items: start; padding: 5px 0; border-top: 1px dashed var(--line); }
+  .pk-sum-item:first-of-type { border-top: 0; padding-top: 2px; }
+  .pk-sum-time { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--ink-dim); padding-top: 2px; }
+  .pk-sum-title { font-size: 12.5px; font-weight: 600; line-height: 1.3; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow-wrap: anywhere; }
+  .pk-sum-tags { grid-column: 2; display: flex; flex-wrap: wrap; gap: 4px; margin-top: 3px; }
+  .pk-chip { font-size: 10px; font-weight: 600; letter-spacing: .03em; padding: 1px 7px; border-radius: 999px; border: 1px solid var(--line-2); color: var(--ink-dim); white-space: nowrap; }
+  .pk-chip.ok { color: var(--green); border-color: color-mix(in srgb, var(--green) 50%, transparent); }
+  .pk-chip.warn { color: var(--yellow); border-color: color-mix(in srgb, var(--yellow) 55%, transparent); }
+  .pk-chip.bad { color: var(--red); border-color: color-mix(in srgb, var(--red) 50%, transparent); }
+  .pk-sum-live { font-size: 11.5px; color: var(--ink-dim); border-left: 3px solid var(--content); padding: 2px 0 2px 8px; margin: 2px 0 8px; line-height: 1.35; overflow-wrap: anywhere; }
+  .pk-sum-hint { font-size: 11px; color: var(--ink-faint); margin-top: 4px; }
 </style>
 </head>
 <body>
@@ -2140,10 +2160,14 @@
     </div>
 
     <div id="sec-posts" class="card pillar-content pk-card" style="margin-top:18px;">
-      <h2><span class="accent"></span> <span id="pkTitle">Post brief</span></h2>
-      <div class="lede" id="pkLede">Tomorrow's post kits — schedule them today.</div>
-      <div id="pkToday"></div>
-      <div id="pkBody"><div class="pk-empty">Loading the posting schedule…</div></div>
+      <h2 class="pk-head" id="pkToggle" role="button" tabindex="0" aria-expanded="false" aria-controls="pkFull">
+        <span class="accent"></span> <span id="pkTitle">Post brief</span><span class="pk-chev" aria-hidden="true">▾</span></h2>
+      <div id="pkSummary" class="pk-summary-box"><div class="pk-empty">Loading the posting schedule…</div></div>
+      <div id="pkFull" hidden>
+        <div class="lede" id="pkLede">Tomorrow's post kits — schedule them today.</div>
+        <div id="pkToday"></div>
+        <div id="pkBody"></div>
+      </div>
     </div>
 
     <div id="sec-goals" class="card pillar-fitness" style="margin-top:18px;">
@@ -5574,14 +5598,66 @@ function pkWire(root) {
     if (!el) return;
     navigator.clipboard && navigator.clipboard.writeText(el.textContent).then(() => { b.textContent = 'Copied'; setTimeout(() => b.textContent = 'Copy', 1400); });
   }));
-  root.querySelectorAll('[data-pk-done]').forEach(c => c.addEventListener('change', () => pkSetDone(c.dataset.pkDone, c.checked)));
+  root.querySelectorAll('[data-pk-done]').forEach(c => c.addEventListener('change', () => { pkSetDone(c.dataset.pkDone, c.checked); try { const iso = activeDate(); renderPostSummary(iso, pkAddDays(iso, 1)); } catch(e) {} }));
+}
+var PK_OPEN_KEY = 'p35_postbrief_open';
+function pkIsOpen() { try { return localStorage.getItem(PK_OPEN_KEY) === '1'; } catch(e) { return false; } }
+function pkApplyOpen(open) {
+  const card = document.getElementById('sec-posts'), full = document.getElementById('pkFull'), head = document.getElementById('pkToggle');
+  if (!card || !full || !head) return;
+  card.classList.toggle('pk-open', open);
+  full.hidden = !open;
+  head.setAttribute('aria-expanded', open ? 'true' : 'false');
+}
+function pkToggleOpen() {
+  const open = !pkIsOpen();
+  try { localStorage.setItem(PK_OPEN_KEY, open ? '1' : '0'); } catch(e) {}
+  pkApplyOpen(open);
+}
+(function pkWireToggle() {
+  const head = document.getElementById('pkToggle');
+  if (!head || head.dataset.wired) return;
+  head.dataset.wired = '1';
+  head.addEventListener('click', pkToggleOpen);
+  head.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pkToggleOpen(); } });
+  pkApplyOpen(pkIsOpen());
+})();
+function renderPostSummary(iso, tomorrow) {
+  const box = document.getElementById('pkSummary');
+  if (!box) return;
+  const posts = pkPostsOn(tomorrow), todays = pkPostsOn(iso);
+  const done = pkDone();
+  const isToday = iso === todayIso();
+  let html = '';
+  if (todays.length) html += `<div class="pk-sum-live"><strong>${isToday ? 'Live today' : 'Live ' + pkEsc(pkDayLabel(iso))}:</strong> ${todays.map(p => pkEsc(p.time)).join(', ')} · ${todays.length} post${todays.length > 1 ? 's' : ''}</div>`;
+  if (posts.length) {
+    const plats = posts.reduce((n, p) => n + (p.platforms || []).length, 0);
+    const sched = posts.reduce((n, p) => n + (p.platforms || []).filter((_, i) => done[`${p.id}|${i}`]).length, 0);
+    html += `<div class="pk-sum-meta">${posts.length} post${posts.length > 1 ? 's' : ''} · ${plats} upload${plats === 1 ? '' : 's'} · <strong>${sched}/${plats} scheduled</strong></div>`;
+    html += posts.map(p => {
+      const nets = [...new Set((p.platforms || []).map(x => x.platform))];
+      const all = (p.platforms || []).length && (p.platforms || []).every((_, i) => done[`${p.id}|${i}`]);
+      const stat = p.status === 'ready' ? (all ? '<span class="pk-chip ok">✓ scheduled</span>' : '<span class="pk-chip ok">ready</span>')
+                 : p.status === 'decide' ? '<span class="pk-chip warn">decide first</span>' : '<span class="pk-chip bad">not produced</span>';
+      return `<div class="pk-sum-item"><span class="pk-sum-time">${pkEsc(p.time)}</span><span class="pk-sum-title">${pkEsc(p.title)}</span>
+        <span class="pk-sum-tags"><span class="pk-chip">${pkEsc(p.series)}</span>${nets.length ? `<span class="pk-chip">${pkEsc(nets.map(n => n === 'Instagram' ? 'IG' : n).join(' + '))}</span>` : ''}${stat}</span></div>`;
+    }).join('');
+    html += '<div class="pk-sum-hint">Tap the title for the full kits ▾</div>';
+  } else {
+    const next = POST_SCHEDULE.posts.filter(p => p.date > tomorrow).sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time))[0];
+    html += `<div class="pk-sum-meta">Nothing to post ${pkEsc(pkDayLabel(tomorrow))}.</div>`;
+    if (next) html += `<div class="pk-sum-item"><span class="pk-sum-time">${pkEsc(pkDayLabel(next.date).replace(',', ''))}</span><span class="pk-sum-title">Next: ${pkEsc(next.title)}</span>
+      <span class="pk-sum-tags"><span class="pk-chip">kit shows ${pkEsc(pkDayLabel(pkAddDays(next.date, -1)))}</span></span></div>`;
+  }
+  box.innerHTML = html;
 }
 function renderPostBrief() {
   const body = document.getElementById('pkBody');
   if (!body) return;
   const live = document.getElementById('pkToday');
-  if (POST_SCHEDULE_ERR) { body.innerHTML = `<div class="pk-empty">Couldn't load the posting schedule (${pkEsc(POST_SCHEDULE_ERR)}).</div>`; live.innerHTML = ''; return; }
-  if (!POST_SCHEDULE) { body.innerHTML = '<div class="pk-empty">Loading the posting schedule…</div>'; return; }
+  const sumBox = document.getElementById('pkSummary');
+  if (POST_SCHEDULE_ERR) { const m = `<div class="pk-empty">Couldn't load the posting schedule (${pkEsc(POST_SCHEDULE_ERR)}).</div>`; body.innerHTML = m; if (sumBox) sumBox.innerHTML = m; live.innerHTML = ''; return; }
+  if (!POST_SCHEDULE) { body.innerHTML = ''; if (sumBox) sumBox.innerHTML = '<div class="pk-empty">Loading the posting schedule…</div>'; return; }
   const iso = activeDate();
   const tomorrow = pkAddDays(iso, 1);
   const isToday = iso === todayIso();
@@ -5602,6 +5678,7 @@ function renderPostBrief() {
       (next ? `<div class="pk-next">Next: <strong>${pkEsc(pkDayLabel(next.date))} ${pkEsc(next.time)}</strong> · ${pkEsc(next.title)}. Its kit shows here on ${pkEsc(pkDayLabel(pkAddDays(next.date, -1)))}.</div>` : '');
   }
   pkWire(body);
+  renderPostSummary(iso, tomorrow);
 }
 function renderPostCadence() {
   const box = document.getElementById('pkWeek');
