@@ -11,7 +11,7 @@
   {
    "day": "Mon · Fri",
    "time": "10:00",
-   "what": "Fitness — L-Sit progress (weekly), pistol tutorials, gym highlights"
+   "what": "Fitness — full winner on the fitness account (L-Sit progress, pistol tutorials, gym highlights)"
   },
   {
    "day": "Wed",
@@ -31,7 +31,7 @@
   {
    "day": "Trial Reels",
    "time": "10:00",
-   "what": "Hook / music tests go out ~2 days before their feed slot; they only reach non-followers, so they don't crowd your page. The winner fills the feed slot."
+   "what": "Hook / music tests go out ~2 days before their feed slot; they only reach non-followers, so they don't crowd your page. The winner fills the feed slot. Fitness Trial Reels run on @divewithroland; the winner posts on the fitness account."
   }
  ],
  "notes": [
@@ -39,9 +39,36 @@
   "Times come from Metricool's best-time data for @divewithroland: weekdays peak at 10:00, evenings around 18:00.",
   "Instagram carousels can't carry music in the file: add a song from Instagram's library in the app when you post.",
   "TikTok versions: Scuba in content/finished/Scuba/tiktok/; Fitness and Apnea in a '… - TikTok' folder next to each finished folder.",
-  "Fitness posts are set to your fitness account. If they should go on @divewithroland instead, the calendar stays the same — only the account changes."
+  "Fitness: Trial Reels are tested on @divewithroland (non-followers only); the full winning version is posted on the fitness account."
  ],
  "posts": [
+  {
+   "id": "fit-lsit-w02-trials",
+   "date": "2026-12-02",
+   "time": "10:00",
+   "series": "Fitness",
+   "status": "ready",
+   "kind": "trial",
+   "title": "L-Sit Week 02 — Trial Reel on @divewithroland (non-followers only)",
+   "summary": "Fitness tests run on @divewithroland as Trial Reels; the full winning version goes on the fitness account on Friday.",
+   "platforms": [
+    {
+     "platform": "Instagram",
+     "account": "@divewithroland",
+     "format": "Trial Reel · 10 s · 9:16",
+     "time": "10:00",
+     "files": "content/finished/Fitness/L-Sit Week 02/L-Sit Week 02 - Trial 10s.mp4",
+     "caption": "Week 1 vs Week 2 of L-Sit training. One leg up. Week 3 next.\n\n#lsit #calisthenics #calisthenicsprogress",
+     "music": "Already in the video.",
+     "steps": [
+      "Stay on @divewithroland.",
+      "Upload as a Reel → turn on Trial (non-followers only).",
+      "Turn OFF auto-share — the full version goes on the fitness account instead.",
+      "Schedule for 10:00."
+     ]
+    }
+   ]
+  },
   {
    "id": "scuba-v01",
    "date": "2026-12-03",
@@ -92,7 +119,7 @@
    "series": "Fitness",
    "status": "ready",
    "title": "L-Sit Week 02 — progress Reel",
-   "summary": "Weekly progress: warm-up drills → single-leg L-Sit on parallettes → Week 1 vs Week 2 split.",
+   "summary": "Full cut goes on your fitness account (the winner of Wednesday's Trial Reel on @divewithroland). Warm-up drills → single-leg L-Sit on parallettes → Week 1 vs Week 2 split.",
    "platforms": [
     {
      "platform": "Instagram",
@@ -104,23 +131,10 @@
      "music": "Already in the video ('lost in the fire (instrumental)', Edits library). Don't add more.",
      "steps": [
       "Switch to the fitness account.",
+      "Check Wednesday's Trial Reel numbers on @divewithroland (watch time, then comments).",
       "Upload the Full cut as a Reel; cover = first frame (hook text).",
       "Paste the caption.",
       "Schedule for 10:00."
-     ]
-    },
-    {
-     "platform": "Instagram",
-     "account": "your fitness account",
-     "format": "Trial Reel · 10 s · 9:16",
-     "time": "12:00",
-     "files": "content/finished/Fitness/L-Sit Week 02/L-Sit Week 02 - Trial 10s.mp4",
-     "caption": "Week 1 vs Week 2 of L-Sit training. One leg up. Week 3 next.\n\n#lsit #calisthenics #calisthenicsprogress",
-     "music": "Already in the video.",
-     "steps": [
-      "Upload as a Reel and turn on 'Trial' (shows to non-followers first).",
-      "Turn OFF auto-share; you'll judge it yourself.",
-      "Schedule for 12:00."
      ]
     },
     {
@@ -281,7 +295,7 @@
    "series": "Fitness",
    "status": "not-produced",
    "title": "Fitness — gym highlights or pistol-squat tutorial",
-   "summary": "Monday fitness slot. Raw Gym Day 1 footage (5 clips, ~20 min) is ready to edit; a pistol-squat warm-up tutorial is the other option.",
+   "summary": "Monday fitness slot. Raw Gym Day 1 footage (5 clips, ~20 min) is ready to edit; a pistol-squat warm-up tutorial is the other option. Trial Reel(s) on @divewithroland ~2 days before; the full winner on the fitness account.",
    "platforms": []
   },
   {
@@ -379,7 +393,7 @@
    "series": "Fitness",
    "status": "not-produced",
    "title": "L-Sit Week 03 — progress Reel",
-   "summary": "Needs this week's L-Sit footage. Same format as Week 02 + a Week 1 vs Week 3 split.",
+   "summary": "Needs this week's L-Sit footage. Same format as Week 02 + a Week 1 vs Week 3 split. Trial Reel(s) on @divewithroland ~2 days before; the full winner on the fitness account.",
    "platforms": []
   },
   {
@@ -399,7 +413,7 @@
    "series": "Fitness",
    "status": "not-produced",
    "title": "Fitness — Monday slot",
-   "summary": "Pistol-squat tutorial, gym highlights, or a calisthenics skill clip.",
+   "summary": "Pistol-squat tutorial, gym highlights, or a calisthenics skill clip. Trial Reel(s) on @divewithroland ~2 days before; the full winner on the fitness account.",
    "platforms": []
   },
   {
