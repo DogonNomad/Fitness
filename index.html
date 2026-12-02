@@ -2203,6 +2203,9 @@
 
   .pk-card .pb-post > summary .pb-title, .pk-card .pb-post > summary .pb-where, .pk-card .pb-post > summary .pb-bigtime, .pk-card .pb-post > summary .pb-acct, .pk-card .pb-post > summary .pb-acct-note, .pk-card .pb-post > summary strong { color: var(--ink) !important; }
   :root[data-theme="sunset"] .pk-card .pb-post > summary .pb-title, :root[data-theme="sunset"] .pk-card .pb-post > summary .pb-where, :root[data-theme="sunset"] .pk-card .pb-post > summary .pb-bigtime, :root[data-theme="sunset"] .pk-card .pb-post > summary .pb-acct, :root[data-theme="sunset"] .pk-card .pb-post > summary .pb-acct-note, :root[data-theme="sunset"] .pk-card .pb-post > summary strong { color: #ffffff !important; }
+  .pb-glance-what small.pb-g-topic { font-size: 15px; font-weight: 800; color: var(--ink); }
+  .pb-for { margin-top: 6px; font-size: 15px; font-weight: 700; padding: 6px 10px; border-radius: 8px; background: color-mix(in srgb, var(--pb-c, #b45309) 14%, transparent); border-left: 4px solid var(--pb-c, #b45309); }
+  :root[data-theme="sunset"] .pk-card .pb-glance-what small.pb-g-topic, :root[data-theme="sunset"] .pk-card .pb-for { color: #ffffff !important; }
   /* Post brief / cadence on the Sunset theme: light text on the dark glass cards */
   :root[data-theme="sunset"] .pk-card,
   :root[data-theme="sunset"] .pk-card div,
@@ -5748,7 +5751,7 @@ function pbFiles(files) {
     return { name: path.split('/').pop(), folder: false, label: extra };
   });
 }
-function pbShort(post) { return String(post.title || '').split(' — ')[0]; }
+function pbShort(post) { return post.base || String(post.title || '').split(' — ')[0]; }
 function pbVersionText(v) { return /^(short|full)$/i.test(v) ? `${v} version` : v; }
 /* One entry per thing to post. Never lumped: each platform entry is its own post with its own tick. */
 function pbItems(post) {
@@ -5757,12 +5760,13 @@ function pbItems(post) {
   trials.forEach((x, n) => { x.num = n + 1; x.of = trials.length; });
   raw.forEach(x => {
     const kindName = PB_KIND[x.kind].name;
-    const base = x.platform === 'TikTok' ? `TikTok ${kindName}` : kindName;
+    const base = x.platform === 'TikTok' ? `TikTok ${kindName}` : (x.kind === 'trial' ? kindName : `Feed post · ${kindName}`);
     x.label = (x.kind === 'trial' && x.of > 1) ? `${base} ${x.num} of ${x.of}` : base;
+    x.forText = (x.kind === 'trial' && post.feedDate) ? `Test for the ${pbDayName(post.feedDate)} ${pkDayLabel(post.feedDate).replace(/^\w+,\s*/, '')} feed post` : '';
     const cleanTitle = String(post.title || '').replace(/\s*\(non-followers only\)/i, '');
     x.heading = x.kind === 'trial'
       ? [pbShort(post), pbVersionText(x.f.version)].filter(Boolean).join(' — ') + (x.f.dur ? ` (${x.f.dur})` : '')
-      : cleanTitle;
+      : (post.base || cleanTitle);
     x.groupFirst = raw.find(y => y.platform === x.platform && y.account === x.account);
   });
   return raw;
@@ -5801,6 +5805,7 @@ function pbCardHtml(x, n) {
         <div class="pb-toprow"><span class="pb-num">${n}</span><span class="pb-bigtime">${pkEsc(c.n)}<small>${pkEsc(c.ap)}</small></span>
           <span class="pb-type">${pkEsc(x.label)}</span><span class="pb-series">${pkEsc(PB_SERIES[x.post.series] || x.post.series || '')}</span></div>
         <div class="pb-title">${pkEsc(x.heading)}</div>
+        ${x.forText ? `<div class="pb-for">This is a test. The feed post it tests for goes out ${pkEsc(pbDayFull(x.post.feedDate))}. People who follow you won’t see this one.</div>` : ''}
         <div class="pb-where"><strong>Post on:</strong> ${pkEsc(x.platform)} · <span class="pb-acct">${pkEsc(acct.name)}</span>${acct.note ? ` <span class="pb-acct-note">(${pkEsc(acct.note)})</span>` : ''}</div>
         <div class="pb-fold"><span class="pb-fold-open">▾ Tap to see the steps and caption</span><span class="pb-fold-close">▴ Tap to fold</span></div>
       </summary>
@@ -5875,7 +5880,7 @@ function renderPostBrief() {
         const d = !!done[x.key];
         return `<div class="pb-glance-row${d ? ' is-done' : ''}"><input type="checkbox" aria-label="Done: ${pkEsc(x.label)}" data-pb-done="${pkEsc(x.key)}" ${d ? 'checked' : ''}/>
           <span class="pb-glance-time">${pkEsc(pbTimeText(x.time))}</span>
-          <button type="button" class="pb-glance-what" data-pb-jump="pbpost-${i + 1}">${i + 1}. ${pkEsc(x.label)} — ${pkEsc(x.kind === 'trial' ? x.heading : pbShort(x.post))}<small>${pkEsc(x.platform)} · ${pkEsc(pbAccount(x.account).name)}</small></button></div>`;
+          <button type="button" class="pb-glance-what" data-pb-jump="pbpost-${i + 1}">${i + 1}. ${pkEsc(x.label)}<small class="pb-g-topic">${pkEsc(x.heading)}</small><small>${pkEsc(x.platform)} · ${pkEsc(pbAccount(x.account).name)}${x.forText ? ' · ' + pkEsc(x.forText) : ''}</small></button></div>`;
       }).join('')}</div></div>`;
     }
     if (items.length) html += `<div class="pb-section-h">Posts <span>Tap a post to open it. Tap again to fold it.</span></div>`;

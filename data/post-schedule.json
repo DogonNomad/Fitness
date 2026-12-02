@@ -67,7 +67,8 @@
       "Schedule for 10:00."
      ]
     }
-   ]
+   ],
+   "feedDate": "2026-12-04"
   },
   {
    "id": "fdf-ep01-trials",
@@ -107,7 +108,8 @@
       "Schedule for 12:30."
      ]
     }
-   ]
+   ],
+   "feedDate": "2026-12-04"
   },
   {
    "id": "scuba-v01",
@@ -115,7 +117,7 @@
    "time": "10:00",
    "series": "Scuba",
    "status": "ready",
-   "title": "Video 01 — What scuba diving actually is (carousel) · SERIES START",
+   "title": "Topic 1 — What scuba diving actually is (carousel) · Series start",
    "summary": "Post 1 of the Hook Swap series, 7 slides. Ends with 'Next: every word you'll hear before you book' (= Video 02 on Sunday).",
    "platforms": [
     {
@@ -150,7 +152,8 @@
       "Schedule for 10:00."
      ]
     }
-   ]
+   ],
+   "base": "Topic 1 — What scuba diving actually is"
   },
   {
    "id": "fit-lsit-w02",
@@ -241,7 +244,7 @@
    "time": "10:00",
    "series": "Scuba",
    "status": "ready",
-   "title": "Video 03 — Trial Reels: 3 hooks (non-followers only)",
+   "title": "Topic 3 — My first dive stung me, my second dive hooked me · Trial reels (3 hooks)",
    "summary": "Hook Swap test for Tuesday's feed post. Trial Reels don't appear on your profile grid, so Saturday stays a no-feed day.",
    "platforms": [
     {
@@ -285,7 +288,9 @@
      ]
     }
    ],
-   "kind": "trial"
+   "kind": "trial",
+   "base": "Topic 3 — My first dive stung me, my second dive hooked me",
+   "feedDate": "2026-12-08"
   },
   {
    "id": "scuba-v02",
@@ -293,7 +298,7 @@
    "time": "10:00",
    "series": "Scuba",
    "status": "ready",
-   "title": "Video 02 — The words you'll hear before you book (glossary carousel)",
+   "title": "Topic 2 — The words you'll hear before you book, translated (carousel)",
    "summary": "Post 2, 7 slides, Version D (buoy cover, divers inside). Slide 7 now ends 'Coming up: the gear, piece by piece.'",
    "platforms": [
     {
@@ -328,7 +333,8 @@
       "Schedule for 10:00."
      ]
     }
-   ]
+   ],
+   "base": "Topic 2 — The words you'll hear before you book, translated"
   },
   {
    "id": "fit-mon-1207",
@@ -346,7 +352,7 @@
    "time": "10:00",
    "series": "Scuba",
    "status": "decide",
-   "title": "Video 03 — post the winning hook (feed + TikTok)",
+   "title": "Topic 3 — My first dive stung me, my second dive hooked me · Feed post (the winning hook)",
    "summary": "Judge the 3 Trial Reels Monday evening (~56 h): 1) average watch time and % past 3 s, 2) comments, 3) saves/shares. Post the winner's FULL cut to the feed and TikTok.",
    "platforms": [
     {
@@ -377,7 +383,8 @@
       "Schedule for 10:00."
      ]
     }
-   ]
+   ],
+   "base": "Topic 3 — My first dive stung me, my second dive hooked me"
   },
   {
    "id": "fdf-ep02-trials",
@@ -417,7 +424,8 @@
       "Schedule for 12:30."
      ]
     }
-   ]
+   ],
+   "feedDate": "2026-12-11"
   },
   {
    "id": "scuba-v04",
@@ -425,9 +433,10 @@
    "time": "10:00",
    "series": "Scuba",
    "status": "not-produced",
-   "title": "Video 04 — What to expect on your first dive, start to finish",
+   "title": "Topic 4 — What to expect on your first dive, start to finish",
    "summary": "Hook Swap Week 2 · Bench. Not filmed/edited yet. For the Hook Swap test, its Trial Reels go out Tue Dec 8.",
-   "platforms": []
+   "platforms": [],
+   "base": "Topic 4 — What to expect on your first dive, start to finish"
   },
   {
    "id": "fit-lsit-w03",
@@ -471,9 +480,10 @@
    "time": "10:00",
    "series": "Scuba",
    "status": "not-produced",
-   "title": "Video 05 — Everything a diver wears and carries, named simply",
+   "title": "Topic 5 — Everything a diver wears and carries, named simply",
    "summary": "Hook Swap Week 2 · Carousel — the 'gear, piece by piece' post Video 02 promises. Not made yet.",
-   "platforms": []
+   "platforms": [],
+   "base": "Topic 5 — Everything a diver wears and carries, named simply"
   },
   {
    "id": "fit-mon-1214",
@@ -491,9 +501,10 @@
    "time": "10:00",
    "series": "Scuba",
    "status": "not-produced",
-   "title": "Video 06 — Why you use each piece",
+   "title": "Topic 6 — Why you use each piece",
    "summary": "Hook Swap Week 2 · Bench. Not filmed/edited yet.",
-   "platforms": []
+   "platforms": [],
+   "base": "Topic 6 — Why you use each piece"
   },
   {
    "id": "fdf-ep03",
