@@ -2105,37 +2105,78 @@
   .pk-day-stories { font-size: 11.5px; color: var(--ink-faint); margin-top: 4px; }
 
 
-  /* Post brief: this week's checklist (circle = not posted, check = posted) + drill-down kits */
-  .pk-wl-sum { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 4px 0 10px; font-size: 14px; }
-  .pk-wl-bar { flex: 1; min-width: 90px; max-width: 220px; height: 6px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
-  .pk-wl-bar i { display: block; height: 100%; background: var(--green); }
-  .pk-wl-day { margin-top: 14px; }
-  .pk-wl-dh { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-dim); border-bottom: 1px solid var(--line); padding-bottom: 4px; }
-  .pk-wl-day.is-today .pk-wl-dh { color: var(--content); }
-  .pk-wl-none { color: var(--ink-faint); font-size: 13px; padding: 6px 2px 0; }
-  .pk-wl-post { border: 1px solid var(--line); border-radius: 12px; background: var(--surface-3); margin-top: 8px; }
-  .pk-wl-post > summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto; gap: 4px 10px; align-items: center; padding: 9px 12px; }
-  .pk-wl-post > summary::-webkit-details-marker { display: none; }
-  .pk-wl-post > summary .pk-sum-tags { grid-column: 3 / 5; margin-top: 0; }
-  .pk-wl-title { font-size: 14px; font-weight: 600; line-height: 1.3; overflow-wrap: anywhere; }
-  .pk-wl-post.is-posted .pk-wl-title { text-decoration: line-through; opacity: .6; }
-  .pk-wl-chev { font-size: 12px; color: var(--ink-dim); transition: transform 200ms var(--ease-out, ease); }
-  .pk-wl-post[open] .pk-wl-chev { transform: rotate(180deg); }
-  .pk-wl-body { border-top: 1px dashed var(--line); padding: 4px 12px 12px; }
-  .pk-tick { width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--ink-faint); background: transparent; color: #fff; font-size: 14px; font-weight: 700; line-height: 1; display: inline-grid; place-items: center; padding: 0; cursor: pointer; }
-  .pk-tick:hover { border-color: var(--green); }
-  .pk-tick.on { background: var(--green); border-color: var(--green); }
-  .pk-tick:focus-visible { outline: 2px solid var(--content); outline-offset: 2px; }
-  .pk-plat-head .pk-done + .pk-done { margin-left: 10px; }
-  .pk-acct { color: var(--ink-dim); }
-  :root[data-theme="day"] .pk-wl-post { background: rgba(255,255,255,0.6); }
-  :root[data-theme="sunset"] .pk-card .pk-wl-post { background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.14); }
-  :root[data-theme="sunset"] .pk-card .pk-tick { border-color: rgba(255,255,255,0.7); }
-  :root[data-theme="sunset"] .pk-card .pk-tick.on { border-color: #7ef0a0; background: #2f9e5a; }
-  :root[data-theme="sunset"] .pk-card .pk-wl-dh,
-  :root[data-theme="sunset"] .pk-card .pk-wl-none,
-  :root[data-theme="sunset"] .pk-card .pk-acct { color: rgba(255,255,255,0.86) !important; }
-  @media (max-width: 560px) { .pk-wl-post > summary { grid-template-columns: auto minmax(0, 1fr) auto; } .pk-wl-post > summary .pk-sum-time { grid-column: 2; } .pk-wl-post > summary .pk-wl-title { grid-column: 1 / -1; } .pk-wl-post > summary .pk-sum-tags { grid-column: 1 / -1; } }
+  /* ===== Post brief: what to post the NEXT day, in plain words. Dark, bold, high-contrast text. ===== */
+  .pk-card .pb-head, .pk-card .pb-sub, .pk-card .pb-glance, .pk-card .pb-post, .pk-card .pb-empty, .pk-card .pb-tz { color: var(--ink); }
+  .pk-card strong { font-weight: 800; }
+  .pb-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin: 4px 0 0; }
+  .pb-when { font-size: 13px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #fff; background: #1d4ed8; padding: 4px 12px; border-radius: 999px; }
+  .pb-day { font-family: 'Space Grotesk', Inter, sans-serif; font-weight: 800; font-size: 30px; line-height: 1.1; letter-spacing: -.01em; }
+  .pb-sub { font-size: 16px; font-weight: 600; margin: 6px 0 0; }
+  .pb-glance { margin-top: 16px; border: 2px solid var(--line-2); border-radius: 16px; background: var(--surface-3); padding: 14px 16px 8px; }
+  .pb-glance-h { font-family: 'Space Grotesk', Inter, sans-serif; font-size: 19px; font-weight: 800; margin-bottom: 6px; padding-bottom: 6px; border-bottom: 2px solid var(--line-2); }
+  .pb-glance-row { display: grid; grid-template-columns: 100px 1fr; gap: 2px 12px; align-items: baseline; padding: 10px 0; border-top: 1px solid var(--line-2); }
+  .pb-glance-row:first-of-type { border-top: 0; }
+  .pb-glance-time { font-family: 'JetBrains Mono', monospace; font-weight: 800; font-size: 18px; white-space: nowrap; }
+  .pb-glance-what { font-weight: 800; font-size: 17px; }
+  .pb-glance-what small { display: block; font-weight: 600; font-size: 14px; margin-top: 2px; }
+  .pb-post { margin-top: 18px; border: 2px solid var(--line-2); border-radius: 18px; background: var(--surface-3); overflow: hidden; }
+  .pb-top { padding: 16px 18px 14px; border-left: 8px solid var(--pb-c, #1d4ed8); }
+  .pb-type { display: inline-block; margin: 0 6px 8px 0; font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; padding: 4px 12px; border-radius: 999px; color: #fff; background: var(--pb-c, #1d4ed8); }
+  .pb-title { font-family: 'Space Grotesk', Inter, sans-serif; font-weight: 800; font-size: 22px; line-height: 1.25; }
+  .pb-hint { font-size: 15px; font-weight: 600; margin-top: 4px; }
+  .pb-warn { margin-top: 12px; padding: 10px 14px; border-radius: 10px; font-size: 15px; font-weight: 600; background: color-mix(in srgb, #d97706 18%, transparent); border: 2px solid #b45309; }
+  .pb-dest { border-top: 2px solid var(--line-2); padding: 16px 18px 18px; }
+  .pb-dest-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
+  .pb-plat { font-family: 'Space Grotesk', Inter, sans-serif; font-weight: 800; font-size: 19px; }
+  .pb-acct { font-family: 'JetBrains Mono', monospace; font-size: 14px; font-weight: 800; padding: 4px 10px; border-radius: 8px; background: var(--surface-2); border: 1px solid var(--line-2); }
+  .pb-acct-note { font-size: 14px; font-weight: 700; }
+  .pb-sched { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 700; cursor: pointer; }
+  .pb-list { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 10px; }
+  .pb-row { display: grid; grid-template-columns: 100px 1fr; gap: 2px 12px; align-items: center; padding: 12px 14px; border-radius: 14px; background: var(--surface-2); border: 1px solid var(--line-2); border-left: 8px solid var(--pb-c, #1d4ed8); }
+  .pb-clock { font-family: 'JetBrains Mono', monospace; font-weight: 800; font-size: 21px; line-height: 1.1; white-space: nowrap; }
+  .pb-clock small { font-size: 13px; font-weight: 800; margin-left: 3px; }
+  .pb-rowname { font-weight: 800; font-size: 19px; }
+  .pb-rowmeta { font-size: 14px; font-weight: 600; margin-top: 2px; word-break: break-word; }
+  .pb-h { display: flex; align-items: center; gap: 12px; margin: 20px 0 10px; padding-bottom: 6px; border-bottom: 2px solid var(--line-2); font-family: 'Space Grotesk', Inter, sans-serif; font-size: 18px; font-weight: 800; }
+  .pb-steps { list-style: none; counter-reset: pbs; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .pb-steps li { counter-increment: pbs; display: grid; grid-template-columns: 30px 1fr; gap: 10px; align-items: start; font-size: 16px; font-weight: 600; line-height: 1.4; }
+  .pb-steps li::before { content: counter(pbs); width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 15px; color: #fff; background: var(--pb-c, #1d4ed8); }
+  .pb-cap { white-space: pre-wrap; font-size: 15.5px; font-weight: 500; line-height: 1.5; background: var(--surface-2); border: 1px solid var(--line-2); border-radius: 12px; padding: 12px 14px; max-height: 280px; overflow: auto; }
+  .pb-copy { font-family: Inter, sans-serif; font-size: 13px; font-weight: 800; padding: 5px 14px; border-radius: 999px; border: 0; background: var(--pb-c, #1d4ed8); color: #fff; cursor: pointer; }
+  .pb-note { margin-top: 12px; font-size: 15px; font-weight: 600; }
+  .pb-empty { margin-top: 16px; padding: 18px; border: 2px dashed var(--line-2); border-radius: 16px; font-size: 18px; font-weight: 800; }
+  .pb-empty small { display: block; margin-top: 8px; font-size: 15px; font-weight: 600; }
+  .pb-tz { margin-top: 14px; font-size: 13px; font-weight: 600; }
+  .pb-off .pb-top { border-left-color: #374151; }
+  :root[data-theme="day"] .pb-post, :root[data-theme="day"] .pb-glance { background: rgba(255,255,255,0.85); }
+  :root[data-theme="day"] .pb-row, :root[data-theme="day"] .pb-cap, :root[data-theme="day"] .pb-acct { background: #ffffff; }
+  :root[data-theme="sunset"] .pk-card .pb-post, :root[data-theme="sunset"] .pk-card .pb-glance { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.25); }
+  :root[data-theme="sunset"] .pk-card .pb-row, :root[data-theme="sunset"] .pk-card .pb-cap, :root[data-theme="sunset"] .pk-card .pb-acct { background: rgba(255,255,255,0.12); }
+  :root[data-theme="sunset"] .pk-card .pb-head, :root[data-theme="sunset"] .pk-card .pb-sub, :root[data-theme="sunset"] .pk-card .pb-glance, :root[data-theme="sunset"] .pk-card .pb-post, :root[data-theme="sunset"] .pk-card .pb-empty, :root[data-theme="sunset"] .pk-card .pb-tz, :root[data-theme="sunset"] .pk-card .pb-glance-what small, :root[data-theme="sunset"] .pk-card .pb-rowmeta, :root[data-theme="sunset"] .pk-card .pb-hint, :root[data-theme="sunset"] .pk-card .pb-acct-note, :root[data-theme="sunset"] .pk-card .pb-sched { color: #ffffff !important; }
+  @media (max-width: 560px) { .pb-day { font-size: 25px; } .pb-row, .pb-glance-row { grid-template-columns: 1fr; } .pb-sched { margin-left: 0; } }
+
+  .pb-toprow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin-bottom: 8px; }
+  .pb-num { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 15px; color: #fff; background: #111827; }
+  .pb-bigtime { font-family: 'JetBrains Mono', monospace; font-weight: 800; font-size: 24px; }
+  .pb-bigtime small { font-size: 14px; font-weight: 800; margin-left: 3px; }
+  .pk-card .pb-toprow .pb-type { margin: 0; font-size: 13px; }
+  .pb-series { font-size: 13px; font-weight: 800; padding: 4px 12px; border-radius: 999px; border: 2px solid var(--pb-c, #1d4ed8); }
+  .pb-done { margin-left: auto; display: inline-flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 800; cursor: pointer; padding: 4px 12px; border-radius: 999px; border: 2px solid var(--line-2); }
+  .pb-done input, .pb-glance-row input { width: 20px; height: 20px; accent-color: #15803d; cursor: pointer; }
+  .pb-post.is-done .pb-done { border-color: #15803d; color: #15803d; }
+  .pb-post.is-done .pb-top { border-left-color: #15803d; }
+  :root[data-theme="sunset"] .pk-card h3.pb-title { color: #ffffff !important; }
+  .pk-card h3.pb-title { color: var(--ink) !important; opacity: 1; margin: 0; text-transform: none; letter-spacing: normal; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 22px; font-weight: 800; }
+  .pb-where { margin-top: 8px; font-size: 16px; font-weight: 600; }
+  .pb-file { font-size: 15px; font-weight: 600; word-break: break-word; }
+  .pb-file code { font-family: 'JetBrains Mono', monospace; font-size: 13.5px; font-weight: 700; background: var(--surface-2); border: 1px solid var(--line-2); border-radius: 6px; padding: 1px 6px; }
+  .pb-glance-row { grid-template-columns: 22px 100px 1fr !important; }
+  .pb-glance-what { all: unset; cursor: pointer; font-weight: 800; font-size: 17px; }
+  .pb-glance-what small { display: block; font-weight: 600; font-size: 14px; margin-top: 2px; }
+  .pb-glance-what:focus-visible { outline: 2px solid #1d4ed8; outline-offset: 2px; border-radius: 4px; }
+  .pb-glance-row.is-done .pb-glance-what { text-decoration: line-through; }
+  .pb-glance-count { float: right; font-family: Inter, sans-serif; font-size: 14px; font-weight: 800; color: #15803d; }
+  @media (max-width: 560px) { .pb-glance-row { grid-template-columns: 22px 1fr !important; } .pb-glance-row .pb-glance-what { grid-column: 2; } .pb-done { margin-left: 0; } }
 
   /* Post brief / cadence on the Sunset theme: light text on the dark glass cards */
   :root[data-theme="sunset"] .pk-card,
@@ -2230,14 +2271,8 @@
     </div>
 
     <div id="sec-posts" class="card pillar-content pk-card" style="margin-top:18px;">
-      <h2 class="pk-head" id="pkToggle" role="button" tabindex="0" aria-expanded="false" aria-controls="pkFull">
-        <span class="accent"></span> <span id="pkTitle">Post brief</span><span class="pk-chev" aria-hidden="true">▾</span></h2>
-      <div id="pkSummary" class="pk-summary-box"><div class="pk-empty">Loading the posting schedule…</div></div>
-      <div id="pkFull" hidden>
-        <div class="lede" id="pkLede">Tomorrow's post kits — schedule them today.</div>
-        <div id="pkToday"></div>
-        <div id="pkBody"></div>
-      </div>
+      <h2 id="pkHeading"><span class="accent"></span> <span id="pkTitle">Post brief</span></h2>
+      <div id="pkBody"><div class="pk-empty">Loading the posting schedule…</div></div>
     </div>
 
     <div id="sec-goals" class="card pillar-fitness" style="margin-top:18px;">
@@ -5633,194 +5668,163 @@ function pkEsc(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, c => (
 function pkDayLabel(iso) { return parseIso(iso).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }); }
 function pkDone() { try { return JSON.parse(localStorage.getItem(PK_DONE_KEY) || '{}'); } catch(e) { return {}; } }
 function pkSetDone(key, val) { const d = pkDone(); if (val) d[key] = true; else delete d[key]; try { localStorage.setItem(PK_DONE_KEY, JSON.stringify(d)); } catch(e) {} }
-var PK_POSTED_KEY = 'p35_postkit_posted';
-function pkPosted() { try { return JSON.parse(localStorage.getItem(PK_POSTED_KEY) || '{}'); } catch(e) { return {}; } }
-function pkSetPosted(key, val) { const d = pkPosted(); if (val) d[key] = true; else delete d[key]; try { localStorage.setItem(PK_POSTED_KEY, JSON.stringify(d)); } catch(e) {} }
 function pkPostsOn(iso) { return POST_SCHEDULE ? POST_SCHEDULE.posts.filter(p => p.date === iso).sort((a, b) => (a.time || '').localeCompare(b.time || '')) : []; }
 var PK_STATUS = { ready: 'Ready', decide: 'Decide first', 'not-produced': 'Not produced yet' };
 
-function pkPlatformHtml(post, pl, i) {
-  const key = `${post.id}|${i}`;
-  const done = !!pkDone()[key];
-  const posted = !!pkPosted()[key];
-  const rows = [];
-  rows.push(`<div class="pk-row"><span class="k">Account</span><strong>${pkEsc(pl.platform)}</strong> · ${pkEsc(pl.account || '')}</div>`);
-  rows.push(`<div class="pk-row"><span class="k">Format · goes live</span>${pkEsc(pl.format || '')} · ${pkEsc(pkDayLabel(post.date))} ${pkEsc(pl.time || post.time || '')}</div>`);
-  if (pl.files) rows.push(`<div class="pk-row"><span class="k">Files</span><span class="pk-path">${pkEsc(pl.files)}</span></div>`);
-  if (pl.title) rows.push(`<div class="pk-row"><span class="k">Title</span>${pkEsc(pl.title)}</div>`);
-  if (pl.caption) rows.push(`<div class="pk-row"><span class="k">Caption <button type="button" class="pk-copy" data-pk-copy="${pkEsc(key)}">Copy</button></span><div class="pk-caption" id="pkcap-${pkEsc(key)}">${pkEsc(pl.caption)}</div></div>`);
-  if (pl.music) rows.push(`<div class="pk-row"><span class="k">Music</span>${pkEsc(pl.music)}</div>`);
-  if (pl.steps && pl.steps.length) rows.push(`<div class="pk-row"><span class="k">Steps to post</span><ol class="pk-steps">${pl.steps.map(x => `<li>${pkEsc(x)}</li>`).join('')}</ol></div>`);
-  return `<div class="pk-plat">
-    <div class="pk-plat-head"><strong>${pkEsc(pl.platform)}</strong>
-      <label class="pk-done"><input type="checkbox" data-pk-done="${pkEsc(key)}" ${done ? 'checked' : ''}/> scheduled</label>
-      <label class="pk-done"><input type="checkbox" data-pk-posted="${pkEsc(key)}" ${posted ? 'checked' : ''}/> posted</label></div>
-    ${rows.join('')}</div>`;
+/* ===== Post brief (plain words) =====
+   Pick a day on the calendar: this shows ONLY what to post the next day. */
+var PB_COPY_N = 0;
+var PB_KIND = {
+  trial:    { name: 'Trial Reel', plural: 'Trial Reels', color: '#b45309', hint: 'A test reel. Only people who don’t follow you yet will see it.' },
+  reel:     { name: 'Reel',       plural: 'Reels',       color: '#15803d', hint: 'A normal video that goes on your page.' },
+  carousel: { name: 'Carousel',   plural: 'Carousels',   color: '#1d4ed8', hint: 'A set of pictures people swipe through.' },
+  video:    { name: 'Video',      plural: 'Videos',      color: '#15803d', hint: 'A normal video.' }
+};
+function pbDayName(iso) { return parseIso(iso).toLocaleDateString('en-US', { weekday: 'long' }); }
+function pbDayFull(iso) { return parseIso(iso).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' }); }
+function pbWhen(iso) { const t = todayIso(); if (iso === t) return 'Today'; if (iso === pkAddDays(t, 1)) return 'Tomorrow'; if (iso === pkAddDays(t, -1)) return 'Yesterday'; return pbDayName(iso); }
+function pbClock(t) {
+  const m = /^(\d{1,2}):(\d{2})/.exec(t || '');
+  if (!m) return { n: t || '', ap: '' };
+  let h = +m[1]; const ap = h >= 12 ? 'PM' : 'AM'; h = h % 12 || 12;
+  return { n: `${h}:${m[2]}`, ap };
 }
-function pkPostHtml(post, full) {
-  const tz = POST_SCHEDULE.timezone ? ` (${POST_SCHEDULE.timezone})` : '';
-  const head = `<div class="pk-post-head"><span class="pk-post-title">${pkEsc(post.title)}</span>
-    <span class="pk-badge series">${pkEsc(post.series)}</span>
-    <span class="pk-badge ${pkEsc(post.status)}">${pkEsc(PK_STATUS[post.status] || post.status)}</span>${pkTrialChip(post)}</div>
-    <div class="pk-when">${pkEsc(pkDayLabel(post.date))} · ${pkEsc(post.time)}${pkEsc(tz)}</div>`;
-  const sum = post.summary ? `<div class="pk-summary">${pkEsc(post.summary)}</div>` : '';
-  const plats = full && post.platforms ? post.platforms.map((pl, i) => pkPlatformHtml(post, pl, i)).join('') : '';
-  const warn = post.status === 'not-produced' ? `<div class="pk-summary" style="color:var(--red)">Not ready to schedule — produce it first.</div>` : '';
-  return `<div class="pk-post">${head}${sum}${warn}${plats}</div>`;
+function pbTimeText(t) { const c = pbClock(t); return c.ap ? `${c.n} ${c.ap}` : c.n; }
+var PB_RATIOS = { '9:16': 1, '16:9': 1, '4:5': 1, '3:4': 1, '4:3': 1, '1:1': 1 };
+var PB_SERIES = { Apnea: 'Apnea · Free Dive Friday', Scuba: 'Scuba series', Fitness: 'Fitness' };
+function pbParseFormat(fmt) {
+  const parts = String(fmt || '').split('·').map(s => s.trim()).filter(Boolean);
+  const type = parts[0] || '';
+  const rest = parts.slice(1).filter(x => !PB_RATIOS[x]);
+  let dur = '';
+  if (rest.length && /^(\d+(–\d+)?\s?s|\d+:\d{2})$/.test(rest[rest.length - 1])) dur = rest.pop();
+  return { type, version: rest.join(' · '), dur };
 }
-/* ----- This week's checklist (inside the Post brief dropdown) ----- */
-var PK_OPEN_POSTS = {};
-function pkWeekStart(iso) { return pkAddDays(iso, -dayOfWeekIndex(iso)); }   // Sunday, same as the Week tab
-function pkKeys(p) { return (p.platforms && p.platforms.length) ? p.platforms.map((_, i) => `${p.id}|${i}`) : [`${p.id}|post`]; }
-function pkPostState(p) {
-  const done = pkDone(), posted = pkPosted(), keys = pkKeys(p);
-  return { allPosted: keys.every(k => posted[k]), allSched: keys.every(k => posted[k] || done[k]) };
+function pbKind(post, f) {
+  const ty = String(f.type || '').toLowerCase(), all = ty + ' ' + String(f.version || '').toLowerCase();
+  if (post.kind === 'trial' || ty.startsWith('trial')) return 'trial';
+  if (/carousel|slides|photo/.test(all)) return 'carousel';
+  if (ty.startsWith('reel')) return 'reel';
+  return 'video';
 }
-function pkWeekCounts(iso) {
-  const start = pkWeekStart(iso), end = pkAddDays(start, 6);
-  const wp = POST_SCHEDULE.posts.filter(p => p.date >= start && p.date <= end);
-  let posted = 0, sched = 0;
-  wp.forEach(p => { const s = pkPostState(p); if (s.allPosted) posted++; else if (s.allSched) sched++; });
-  return { n: wp.length, posted, sched, togo: wp.length - posted - sched };
+function pbAccount(a) {
+  a = String(a || '').trim();
+  if (a === '@divewithroland') return { name: a, note: 'your main account' };
+  const m = /^(.*?)\s*\((.*)\)\s*$/.exec(a);
+  return { name: (m ? m[1] : a).replace(/^./, c => c.toUpperCase()), note: m ? m[2] : '' };
 }
-function pkWeekPostHtml(p, tomorrow) {
-  const s = pkPostState(p);
-  const stat = s.allPosted ? '<span class="pk-chip ok">✓ posted</span>'
-    : s.allSched ? '<span class="pk-chip ok">scheduled</span>'
-    : p.status === 'ready' ? (p.date === tomorrow ? '<span class="pk-chip warn">schedule today</span>' : '<span class="pk-chip ok">ready</span>')
-    : p.status === 'decide' ? '<span class="pk-chip warn">decide first</span>' : '<span class="pk-chip bad">not produced</span>';
-  const nets = [...new Set((p.platforms || []).map(x => x.platform === 'Instagram' ? 'IG' : x.platform))];
-  const sum = p.summary ? `<div class="pk-summary">${pkEsc(p.summary)}</div>` : '';
-  const warn = p.status === 'not-produced' ? `<div class="pk-summary" style="color:var(--red)">Not ready to schedule — produce it first.</div>` : '';
-  const plats = (p.platforms || []).map((pl, i) => pkPlatformHtml(p, pl, i)).join('');
-  return `<details class="pk-wl-post${s.allPosted ? ' is-posted' : ''}" data-pk-open="${pkEsc(p.id)}"${PK_OPEN_POSTS[p.id] ? ' open' : ''}>
-    <summary><button type="button" class="pk-tick${s.allPosted ? ' on' : ''}" data-pk-tick="${pkEsc(p.id)}" aria-pressed="${s.allPosted}" aria-label="${s.allPosted ? 'Posted. Mark as not posted' : 'Mark as posted'}">${s.allPosted ? '✓' : ''}</button>
-      <span class="pk-sum-time">${pkEsc(p.time)}</span><span class="pk-wl-title">${pkEsc(p.title)}</span><span class="pk-wl-chev" aria-hidden="true">▾</span>
-      <span class="pk-sum-tags"><span class="pk-chip">${pkEsc(p.series)}</span>${pkTrialChip(p)}${nets.length ? `<span class="pk-chip">${pkEsc(nets.join(' + '))}</span>` : ''}${stat}</span></summary>
-    <div class="pk-wl-body">${sum}${warn}${plats}</div></details>`;
+function pbFiles(files) {
+  return String(files || '').split(/\s{2,}or\s{2,}/).map(s => s.trim()).filter(Boolean).map(s => {
+    const path = s.split(/\s{2,}/)[0];
+    const extra = ((s.slice(path.length).match(/\(([^)]*)\)/) || [])[1] || '');
+    if (/\/$/.test(path)) return { name: path.replace(/\/$/, '').split('/').pop(), folder: true, label: extra };
+    return { name: path.split('/').pop(), folder: false, label: extra };
+  });
 }
-function pkWeekListHtml(iso, tomorrow) {
-  const start = pkWeekStart(iso), today = todayIso(), c = pkWeekCounts(iso);
-  const pct = c.n ? Math.round(100 * c.posted / c.n) : 0;
-  let html = `<div class="pk-wl-sum"><strong>${c.posted} of ${c.n} posted</strong><span class="pk-wl-bar"><i style="width:${pct}%"></i></span><span class="pk-chip ok">${c.sched} scheduled</span><span class="pk-chip${c.togo ? ' warn' : ''}">${c.togo} to go</span></div>`;
-  for (let i = 0; i < 7; i++) {
-    const d = pkAddDays(start, i), posts = pkPostsOn(d), wd = pkWeekDay(d);
-    const tag = d === today ? ' · today' : d === tomorrow ? ' · tomorrow' : '';
-    const theme = wd ? `<span class="pk-chip pk-theme">${pkEsc(wd.theme)}</span>` : '';
-    const body = posts.length ? posts.map(p => pkWeekPostHtml(p, tomorrow)).join('')
-      : `<div class="pk-wl-none">${wd ? (wd.theme === 'Stories only' ? 'No feed post' : pkEsc(wd.theme) + ' slot · nothing scheduled') : '—'}</div>`;
-    html += `<div class="pk-wl-day${d === today ? ' is-today' : ''}"><div class="pk-wl-dh">${pkEsc(pkDayLabel(d))}${tag} ${theme}</div>${body}</div>`;
+function pbShort(post) { return String(post.title || '').split(' — ')[0]; }
+function pbVersionText(v) { return /^(short|full)$/i.test(v) ? `${v} version` : v; }
+/* One entry per thing to post. Never lumped: each platform entry is its own post with its own tick. */
+function pbItems(post) {
+  const raw = (post.platforms || []).map((pl, i) => { const f = pbParseFormat(pl.format); return { post, pl, i, f, kind: pbKind(post, f), platform: pl.platform, account: pl.account || '', time: pl.time || post.time, key: `${post.id}|${i}` }; });
+  const trials = raw.filter(x => x.kind === 'trial');
+  trials.forEach((x, n) => { x.num = n + 1; x.of = trials.length; });
+  raw.forEach(x => {
+    const kindName = PB_KIND[x.kind].name;
+    const base = x.platform === 'TikTok' ? `TikTok ${kindName}` : kindName;
+    x.label = (x.kind === 'trial' && x.of > 1) ? `${base} ${x.num} of ${x.of}` : base;
+    const cleanTitle = String(post.title || '').replace(/\s*\(non-followers only\)/i, '');
+    x.heading = x.kind === 'trial'
+      ? [pbShort(post), pbVersionText(x.f.version)].filter(Boolean).join(' — ') + (x.f.dur ? ` (${x.f.dur})` : '')
+      : cleanTitle;
+    x.groupFirst = raw.find(y => y.platform === x.platform && y.account === x.account);
+  });
+  return raw;
+}
+function pbStepsFor(x) {
+  let s = (x.pl.steps || []).slice();
+  if (s.length && /^same as/i.test(s[0]) && x.groupFirst && x.groupFirst !== x) {
+    s = (x.groupFirst.pl.steps || []).filter(t => !/^schedule for/i.test(t)).concat(s.filter(t => !/^same as/i.test(t)));
   }
-  return html;
+  s = s.map(t => String(t).replace(/\s*→\s*/g, ', then ').replace(/^Schedule for (\d{1,2}:\d{2})\.?$/i, (m, tm) => `Schedule it for ${pbTimeText(tm)}.`));
+  if (!s.some(t => /^schedule/i.test(t))) s.push(`Schedule it for ${pbTimeText(x.time)}.`);
+  return s;
 }
-function pkWire(root) {
-  root.querySelectorAll('[data-pk-copy]').forEach(b => b.addEventListener('click', () => {
-    const el = document.getElementById('pkcap-' + b.dataset.pkCopy);
-    if (!el) return;
-    navigator.clipboard && navigator.clipboard.writeText(el.textContent).then(() => { b.textContent = 'Copied'; setTimeout(() => b.textContent = 'Copy', 1400); });
-  }));
-  root.querySelectorAll('[data-pk-done]').forEach(c => c.addEventListener('change', () => { pkSetDone(c.dataset.pkDone, c.checked); try { renderPostBrief(); } catch(e) {} }));
-  root.querySelectorAll('[data-pk-posted]').forEach(c => c.addEventListener('change', () => { pkSetPosted(c.dataset.pkPosted, c.checked); try { renderPostBrief(); } catch(e) {} }));
-  root.querySelectorAll('[data-pk-tick]').forEach(b => b.addEventListener('click', e => {
-    e.preventDefault(); e.stopPropagation();
-    const p = POST_SCHEDULE && POST_SCHEDULE.posts.find(x => x.id === b.dataset.pkTick);
-    if (!p) return;
-    const on = !pkPostState(p).allPosted;
-    pkKeys(p).forEach(k => pkSetPosted(k, on));
-    try { renderPostBrief(); } catch(e2) {}
-  }));
-  root.querySelectorAll('details[data-pk-open]').forEach(d => d.addEventListener('toggle', () => { if (d.open) PK_OPEN_POSTS[d.dataset.pkOpen] = true; else delete PK_OPEN_POSTS[d.dataset.pkOpen]; }));
+function pbCopyText(text, btn) {
+  const ok = () => { btn.textContent = 'Copied'; setTimeout(() => btn.textContent = 'Copy', 1400); };
+  if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(ok, () => {}); return; }
+  const ta = document.createElement('textarea'); ta.value = text; ta.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(ta); ta.select();
+  try { document.execCommand('copy'); ok(); } catch(e) {} document.body.removeChild(ta);
+}
+function pbCardHtml(x, n) {
+  const done = !!pkDone()[x.key];
+  const c = pbClock(x.time), acct = pbAccount(x.account), color = PB_KIND[x.kind].color;
+  const files = pbFiles(x.pl.files);
+  const fileHtml = files.length > 1
+    ? `<div class="pb-file"><strong>Pick one:</strong> ${files.map(f => `${pkEsc(f.label || 'File')}: <code>${pkEsc(f.name)}</code>`).join(' <strong>or</strong> ')}</div>`
+    : files.length ? `<div class="pb-file">${files[0].folder ? '<strong>Folder:</strong> ' : '<strong>File:</strong> '}<code>${pkEsc(files[0].name)}</code>${files[0].label ? ` — ${pkEsc(files[0].label)}` : ''}</div>` : '';
+  const caption = x.pl.caption || (x.groupFirst && x.groupFirst.pl.caption) || '';
+  const capId = 'pbcap-' + (++PB_COPY_N);
+  const warn = x.post.status === 'decide' ? `<div class="pb-warn"><strong>Pick the winner first,</strong> then post it. Step 1 below says how.</div>` : '';
+  const music = (x.platform === 'TikTok' && x.pl.music) ? `<div class="pb-note"><strong>Music:</strong> ${pkEsc(x.pl.music)}</div>` : '';
+  const steps = pbStepsFor(x);
+  return `<article class="pb-post${done ? ' is-done' : ''}" id="pbpost-${n}" style="--pb-c:${color}">
+    <div class="pb-top">
+      <div class="pb-toprow"><span class="pb-num">${n}</span><span class="pb-bigtime">${pkEsc(c.n)}<small>${pkEsc(c.ap)}</small></span>
+        <span class="pb-type">${pkEsc(x.label)}</span><span class="pb-series">${pkEsc(PB_SERIES[x.post.series] || x.post.series || '')}</span>
+        <label class="pb-done"><input type="checkbox" data-pb-done="${pkEsc(x.key)}" ${done ? 'checked' : ''}/> ${done ? 'Done ✓' : 'Done?'}</label></div>
+      <h3 class="pb-title">${pkEsc(x.heading)}</h3>
+      <div class="pb-where"><strong>Post on:</strong> ${pkEsc(x.platform)} · <span class="pb-acct">${pkEsc(acct.name)}</span>${acct.note ? ` <span class="pb-acct-note">(${pkEsc(acct.note)})</span>` : ''}</div>
+      <div class="pb-hint">${pkEsc(PB_KIND[x.kind].hint)}</div>${warn}
+    </div>
+    <div class="pb-dest">
+      ${fileHtml ? `<div class="pb-h">What to upload</div>${fileHtml}` : ''}
+      <div class="pb-h">How to post</div><ol class="pb-steps">${steps.map(s => `<li><span>${pkEsc(s)}</span></li>`).join('')}</ol>
+      ${caption ? `<div class="pb-h">Caption <button type="button" class="pb-copy" data-pb-copy="${capId}">Copy</button></div><div class="pb-cap" id="${capId}">${pkEsc(caption)}</div>` : ''}
+      ${music}
+    </div></article>`;
+}
+function pbWire(root) {
+  root.querySelectorAll('[data-pb-copy]').forEach(b => b.addEventListener('click', () => { const el = document.getElementById(b.dataset.pbCopy); if (el) pbCopyText(el.textContent, b); }));
+  root.querySelectorAll('[data-pb-done]').forEach(c => c.addEventListener('change', () => { pkSetDone(c.dataset.pbDone, c.checked); renderPostBrief(); }));
+  root.querySelectorAll('[data-pb-jump]').forEach(b => b.addEventListener('click', () => { const el = document.getElementById(b.dataset.pbJump); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }));
 }
 function pkWeekDay(iso) { return POST_SCHEDULE && POST_SCHEDULE.week ? POST_SCHEDULE.week.find(w => w.dow === dayOfWeekIndex(iso)) : null; }
 function pkTrialChip(p) { return p.kind === 'trial' ? '<span class="pk-chip">Trial · non-followers</span>' : ''; }
-function pkStoriesHtml(iso) {
-  const w = pkWeekDay(iso);
-  if (!w) return '';
-  const items = (w.stories || []).map(t => `<li>${pkEsc(t)}</li>`).join('');
-  return `<div class="pk-stories"><div class="pk-stories-h">Stories · ${pkEsc(pkDayLabel(iso))} <span class="pk-chip">${pkEsc(w.theme)} day</span></div>
-    <div class="pk-stories-feed">Feed: ${pkEsc(w.feed)}</div>${items ? `<ul>${items}</ul>` : ''}</div>`;
-}
-var PK_OPEN_KEY = 'p35_postbrief_open';
-function pkIsOpen() { try { return localStorage.getItem(PK_OPEN_KEY) === '1'; } catch(e) { return false; } }
-function pkApplyOpen(open) {
-  const card = document.getElementById('sec-posts'), full = document.getElementById('pkFull'), head = document.getElementById('pkToggle');
-  if (!card || !full || !head) return;
-  card.classList.toggle('pk-open', open);
-  full.hidden = !open;
-  head.setAttribute('aria-expanded', open ? 'true' : 'false');
-}
-function pkToggleOpen() {
-  const open = !pkIsOpen();
-  try { localStorage.setItem(PK_OPEN_KEY, open ? '1' : '0'); } catch(e) {}
-  pkApplyOpen(open);
-}
-(function pkWireToggle() {
-  const head = document.getElementById('pkToggle');
-  if (!head || head.dataset.wired) return;
-  head.dataset.wired = '1';
-  head.addEventListener('click', pkToggleOpen);
-  head.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pkToggleOpen(); } });
-  pkApplyOpen(pkIsOpen());
-})();
-function renderPostSummary(iso, tomorrow) {
-  const box = document.getElementById('pkSummary');
-  if (!box) return;
-  const posts = pkPostsOn(tomorrow), todays = pkPostsOn(iso);
-  const done = pkDone();
-  const isToday = iso === todayIso();
-  const wc = pkWeekCounts(iso);
-  let html = `<div class="pk-sum-meta"><strong>This week: ${wc.posted} of ${wc.n} posted</strong>${wc.sched ? ` · ${wc.sched} scheduled` : ''}</div>`;
-  const wd = pkWeekDay(tomorrow);
-  if (todays.length) html += `<div class="pk-sum-live"><strong>${isToday ? 'Live today' : 'Live ' + pkEsc(pkDayLabel(iso))}:</strong> ${[...new Set(todays.map(p => p.time))].map(pkEsc).join(', ')} · ${todays.length} post${todays.length > 1 ? 's' : ''}</div>`;
-  if (posts.length) {
-    const plats = posts.reduce((n, p) => n + (p.platforms || []).length, 0);
-    const sched = posts.reduce((n, p) => n + (p.platforms || []).filter((_, i) => done[`${p.id}|${i}`]).length, 0);
-    const feedN = posts.filter(p => p.kind !== 'trial').length, trialN = posts.length - feedN;
-    const themeTxt = wd ? (wd.theme === 'Stories only' ? 'Stories only' : `${wd.theme} day`) : '';
-    const parts = [];
-    if (feedN) parts.push(`${feedN} feed`);
-    else if (wd && wd.theme === 'Stories only') parts.push('no feed post');
-    if (trialN) parts.push(`${trialN} trial`);
-    if (wd && wd.stories && wd.stories.length) parts.push(`${wd.stories.length} stories`);
-    html += `<div class="pk-sum-meta">${themeTxt ? `<strong>${pkEsc(themeTxt)}</strong> · ` : ''}${parts.join(' · ')}${plats ? ` · <strong>${sched}/${plats} scheduled</strong>` : ''}</div>`;
-    html += posts.map(p => {
-      const nets = [...new Set((p.platforms || []).map(x => x.platform))];
-      const all = (p.platforms || []).length && (p.platforms || []).every((_, i) => done[`${p.id}|${i}`]);
-      const stat = pkPostState(p).allPosted ? '<span class="pk-chip ok">✓ posted</span>' : p.status === 'ready' ? (all ? '<span class="pk-chip ok">✓ scheduled</span>' : '<span class="pk-chip ok">ready</span>')
-                 : p.status === 'decide' ? '<span class="pk-chip warn">decide first</span>' : '<span class="pk-chip bad">not produced</span>';
-      return `<div class="pk-sum-item"><span class="pk-sum-time">${pkEsc(p.time)}</span><span class="pk-sum-title">${pkEsc(p.title)}</span>
-        <span class="pk-sum-tags"><span class="pk-chip">${pkEsc(p.series)}</span>${pkTrialChip(p)}${nets.length ? `<span class="pk-chip">${pkEsc(nets.map(n => n === 'Instagram' ? 'IG' : n).join(' + '))}</span>` : ''}${stat}</span></div>`;
-    }).join('');
-  } else {
-    const next = POST_SCHEDULE.posts.filter(p => p.date > tomorrow).sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time))[0];
-    html += `<div class="pk-sum-meta">${wd ? `<strong>${pkEsc(wd.theme)}${wd.theme === 'Stories only' ? '' : ' day'}</strong> · ` : ''}No feed post ${pkEsc(pkDayLabel(tomorrow))}.</div>`;
-    if (wd && wd.stories && wd.stories.length) html += `<div class="pk-sum-stories">${wd.stories.length} stories · ${pkEsc(wd.stories.map(t => t.split(' · ')[0]).join(', '))}</div>`;
-    if (next) html += `<div class="pk-sum-item"><span class="pk-sum-time">${pkEsc(pkDayLabel(next.date).replace(',', ''))}</span><span class="pk-sum-title">Next: ${pkEsc(next.title)}</span>
-      <span class="pk-sum-tags"><span class="pk-chip">kit shows ${pkEsc(pkDayLabel(pkAddDays(next.date, -1)))}</span></span></div>`;
-  }
-  box.innerHTML = html;
-}
 function renderPostBrief() {
   const body = document.getElementById('pkBody');
   if (!body) return;
-  const live = document.getElementById('pkToday');
-  const sumBox = document.getElementById('pkSummary');
-  if (POST_SCHEDULE_ERR) { const m = `<div class="pk-empty">Couldn't load the posting schedule (${pkEsc(POST_SCHEDULE_ERR)}).</div>`; body.innerHTML = m; if (sumBox) sumBox.innerHTML = m; live.innerHTML = ''; return; }
-  if (!POST_SCHEDULE) { body.innerHTML = ''; if (sumBox) sumBox.innerHTML = '<div class="pk-empty">Loading the posting schedule…</div>'; return; }
+  if (POST_SCHEDULE_ERR) { body.innerHTML = `<div class="pk-empty">Couldn't load the posting schedule (${pkEsc(POST_SCHEDULE_ERR)}).</div>`; return; }
+  if (!POST_SCHEDULE) { body.innerHTML = '<div class="pk-empty">Loading the posting schedule…</div>'; return; }
   const iso = activeDate();
-  const tomorrow = pkAddDays(iso, 1);
-  const isToday = iso === todayIso();
-  const wkStart = pkWeekStart(iso);
-  document.getElementById('pkTitle').textContent = `Post brief · ${pkDayLabel(wkStart)} – ${pkDayLabel(pkAddDays(wkStart, 6))}`;
-  document.getElementById('pkLede').textContent = "Every post this week. Tap the circle when a post is live. Tap a post for its account, caption and steps. Posts for tomorrow say “schedule today”.";
-  const todays = pkPostsOn(iso);
-  live.innerHTML = todays.length
-    ? `<div class="pk-live"><strong>${isToday ? 'Going live today' : 'Going live ' + pkEsc(pkDayLabel(iso))}:</strong> ${todays.map(p => `${pkEsc(p.time)} ${pkEsc(p.title)}`).join(' · ')}</div>`
-    : '';
-  body.innerHTML = pkWeekListHtml(iso, tomorrow);
-  body.insertAdjacentHTML('beforeend', pkStoriesHtml(tomorrow));
-  pkWire(body);
-  renderPostSummary(iso, tomorrow);
+  const next = pkAddDays(iso, 1);
+  PB_COPY_N = 0;
+  document.getElementById('pkTitle').textContent = `Post brief · ${pbDayName(next)}`;
+  const sub = iso === todayIso()
+    ? `Schedule these today. They go out ${pbWhen(next) === 'Tomorrow' ? 'tomorrow' : 'on ' + pbDayName(next)}.`
+    : `This is what goes out on ${pbDayName(next)}, the day after ${pbDayName(iso)}.`;
+  let html = `<div class="pb-head"><span class="pb-when">${pkEsc(pbWhen(next))}</span><span class="pb-day">${pkEsc(pbDayFull(next))}</span></div><div class="pb-sub">${pkEsc(sub)}</div>`;
+  const posts = pkPostsOn(next);
+  const items = posts.flatMap(p => pbItems(p)).sort((a, b) => (a.time || '').localeCompare(b.time || ''));
+  const notMade = posts.filter(p => !(p.platforms || []).length);
+  if (!items.length && !notMade.length) {
+    const nx = POST_SCHEDULE.posts.filter(p => p.date > next).sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time))[0];
+    html += `<div class="pb-empty">Nothing to post on ${pkEsc(pbDayName(next))}.${nx ? `<small>Next post: ${pkEsc(pbDayFull(nx.date))} — ${pkEsc(pbShort(nx))}. Pick ${pkEsc(pbDayName(pkAddDays(nx.date, -1)))} on the calendar to see it.</small>` : ''}</div>`;
+  } else {
+    const done = pkDone(), nDone = items.filter(x => done[x.key]).length;
+    if (items.length) {
+      html += `<div class="pb-glance"><div class="pb-glance-h">${pkEsc(pbDayName(next))}’s list · ${items.length} ${items.length === 1 ? 'post' : 'posts'} <span class="pb-glance-count">${nDone} of ${items.length} done</span></div>${items.map((x, i) => {
+        const d = !!done[x.key];
+        return `<div class="pb-glance-row${d ? ' is-done' : ''}"><input type="checkbox" aria-label="Done: ${pkEsc(x.label)}" data-pb-done="${pkEsc(x.key)}" ${d ? 'checked' : ''}/>
+          <span class="pb-glance-time">${pkEsc(pbTimeText(x.time))}</span>
+          <button type="button" class="pb-glance-what" data-pb-jump="pbpost-${i + 1}">${i + 1}. ${pkEsc(x.label)} — ${pkEsc(x.kind === 'trial' ? x.heading : pbShort(x.post))}<small>${pkEsc(x.platform)} · ${pkEsc(pbAccount(x.account).name)}</small></button></div>`;
+      }).join('')}</div>`;
+    }
+    html += items.map((x, i) => pbCardHtml(x, i + 1)).join('');
+    html += notMade.map(p => `<div class="pb-post pb-off" style="--pb-c:#374151"><div class="pb-top"><span class="pb-type">Not ready yet</span><h3 class="pb-title">${pkEsc(p.title)}</h3><div class="pb-warn">This one isn’t made yet, so there is nothing to post.</div></div></div>`).join('');
+  }
+  html += `<div class="pb-tz">Times are ${pkEsc(POST_SCHEDULE.timezone || 'local time')}.</div>`;
+  body.innerHTML = html;
+  pbWire(body);
 }
 function renderPostCadence() {
   const box = document.getElementById('pkWeek');
