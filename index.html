@@ -2178,6 +2178,31 @@
   .pb-glance-count { float: right; font-family: Inter, sans-serif; font-size: 14px; font-weight: 800; color: #15803d; }
   @media (max-width: 560px) { .pb-glance-row { grid-template-columns: 22px 1fr !important; } .pb-glance-row .pb-glance-what { grid-column: 2; } .pb-done { margin-left: 0; } }
 
+  /* Post brief: fold-out tiles, scrolling list, collapsed summary */
+  .pb-mini { font-size: 15px; font-weight: 600; color: var(--ink); padding: 2px 4px 4px; }
+  .pb-mini-hint { font-weight: 600; text-decoration: underline; }
+  .pb-glance-list { max-height: 320px; overflow-y: auto; overscroll-behavior: contain; padding-right: 4px; }
+  .pb-section-h { margin: 22px 0 0; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 20px; font-weight: 800; color: var(--ink); display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+  .pb-section-h span { font-family: Inter, sans-serif; font-size: 14px; font-weight: 600; }
+  .pb-wrap { position: relative; margin-top: 14px; }
+  .pb-wrap .pb-post { margin-top: 0; }
+  .pb-post > summary { list-style: none; cursor: pointer; padding-right: 140px; }
+  .pb-post > summary::-webkit-details-marker { display: none; }
+  .pb-wrap .pb-done { position: absolute; top: 14px; right: 16px; margin: 0; background: var(--surface-3); }
+  .pb-wrap.is-done .pb-done { border-color: #15803d; color: #15803d; }
+  .pb-wrap.is-done .pb-top { border-left-color: #15803d; }
+  .pb-title { margin-top: 2px; }
+  .pb-fold { margin-top: 10px; font-size: 14px; font-weight: 800; color: var(--pb-c, #1d4ed8); }
+  .pb-fold-close { display: none; }
+  .pb-post[open] .pb-fold-open { display: none; }
+  .pb-post[open] .pb-fold-close { display: inline; }
+  .pb-dest .pb-hint { margin-top: 0; }
+  :root[data-theme="sunset"] .pk-card .pb-mini, :root[data-theme="sunset"] .pk-card .pb-section-h { color: #ffffff !important; }
+  :root[data-theme="sunset"] .pk-card .pb-wrap .pb-done { background: rgba(255,255,255,0.12); }
+  @media (max-width: 560px) { .pb-post > summary { padding-right: 18px; padding-top: 58px; } .pb-wrap .pb-done { top: 12px; left: 16px; right: auto; } }
+
+  .pk-card .pb-post > summary .pb-title, .pk-card .pb-post > summary .pb-where, .pk-card .pb-post > summary .pb-bigtime, .pk-card .pb-post > summary .pb-acct, .pk-card .pb-post > summary .pb-acct-note, .pk-card .pb-post > summary strong { color: var(--ink) !important; }
+  :root[data-theme="sunset"] .pk-card .pb-post > summary .pb-title, :root[data-theme="sunset"] .pk-card .pb-post > summary .pb-where, :root[data-theme="sunset"] .pk-card .pb-post > summary .pb-bigtime, :root[data-theme="sunset"] .pk-card .pb-post > summary .pb-acct, :root[data-theme="sunset"] .pk-card .pb-post > summary .pb-acct-note, :root[data-theme="sunset"] .pk-card .pb-post > summary strong { color: #ffffff !important; }
   /* Post brief / cadence on the Sunset theme: light text on the dark glass cards */
   :root[data-theme="sunset"] .pk-card,
   :root[data-theme="sunset"] .pk-card div,
@@ -2271,8 +2296,10 @@
     </div>
 
     <div id="sec-posts" class="card pillar-content pk-card" style="margin-top:18px;">
-      <h2 id="pkHeading"><span class="accent"></span> <span id="pkTitle">Post brief</span></h2>
-      <div id="pkBody"><div class="pk-empty">Loading the posting schedule…</div></div>
+      <h2 class="pk-head" id="pkToggle" role="button" tabindex="0" aria-expanded="false" aria-controls="pkBody">
+        <span class="accent"></span> <span id="pkTitle">Post brief</span><span class="pk-chev" aria-hidden="true">▾</span></h2>
+      <div id="pkSummary" class="pb-mini">Loading the posting schedule…</div>
+      <div id="pkBody" hidden></div>
     </div>
 
     <div id="sec-goals" class="card pillar-fitness" style="margin-top:18px;">
@@ -5755,6 +5782,7 @@ function pbCopyText(text, btn) {
   const ta = document.createElement('textarea'); ta.value = text; ta.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(ta); ta.select();
   try { document.execCommand('copy'); ok(); } catch(e) {} document.body.removeChild(ta);
 }
+var PB_OPEN = {};
 function pbCardHtml(x, n) {
   const done = !!pkDone()[x.key];
   const c = pbClock(x.time), acct = pbAccount(x.account), color = PB_KIND[x.kind].color;
@@ -5767,27 +5795,56 @@ function pbCardHtml(x, n) {
   const warn = x.post.status === 'decide' ? `<div class="pb-warn"><strong>Pick the winner first,</strong> then post it. Step 1 below says how.</div>` : '';
   const music = (x.platform === 'TikTok' && x.pl.music) ? `<div class="pb-note"><strong>Music:</strong> ${pkEsc(x.pl.music)}</div>` : '';
   const steps = pbStepsFor(x);
-  return `<article class="pb-post${done ? ' is-done' : ''}" id="pbpost-${n}" style="--pb-c:${color}">
-    <div class="pb-top">
-      <div class="pb-toprow"><span class="pb-num">${n}</span><span class="pb-bigtime">${pkEsc(c.n)}<small>${pkEsc(c.ap)}</small></span>
-        <span class="pb-type">${pkEsc(x.label)}</span><span class="pb-series">${pkEsc(PB_SERIES[x.post.series] || x.post.series || '')}</span>
-        <label class="pb-done"><input type="checkbox" data-pb-done="${pkEsc(x.key)}" ${done ? 'checked' : ''}/> ${done ? 'Done ✓' : 'Done?'}</label></div>
-      <h3 class="pb-title">${pkEsc(x.heading)}</h3>
-      <div class="pb-where"><strong>Post on:</strong> ${pkEsc(x.platform)} · <span class="pb-acct">${pkEsc(acct.name)}</span>${acct.note ? ` <span class="pb-acct-note">(${pkEsc(acct.note)})</span>` : ''}</div>
-      <div class="pb-hint">${pkEsc(PB_KIND[x.kind].hint)}</div>${warn}
-    </div>
-    <div class="pb-dest">
-      ${fileHtml ? `<div class="pb-h">What to upload</div>${fileHtml}` : ''}
-      <div class="pb-h">How to post</div><ol class="pb-steps">${steps.map(s => `<li><span>${pkEsc(s)}</span></li>`).join('')}</ol>
-      ${caption ? `<div class="pb-h">Caption <button type="button" class="pb-copy" data-pb-copy="${capId}">Copy</button></div><div class="pb-cap" id="${capId}">${pkEsc(caption)}</div>` : ''}
-      ${music}
-    </div></article>`;
+  return `<div class="pb-wrap${done ? ' is-done' : ''}" id="pbpost-${n}" style="--pb-c:${color}">
+    <details class="pb-post" data-pb-open="${pkEsc(x.key)}"${PB_OPEN[x.key] ? ' open' : ''}>
+      <summary class="pb-top">
+        <div class="pb-toprow"><span class="pb-num">${n}</span><span class="pb-bigtime">${pkEsc(c.n)}<small>${pkEsc(c.ap)}</small></span>
+          <span class="pb-type">${pkEsc(x.label)}</span><span class="pb-series">${pkEsc(PB_SERIES[x.post.series] || x.post.series || '')}</span></div>
+        <div class="pb-title">${pkEsc(x.heading)}</div>
+        <div class="pb-where"><strong>Post on:</strong> ${pkEsc(x.platform)} · <span class="pb-acct">${pkEsc(acct.name)}</span>${acct.note ? ` <span class="pb-acct-note">(${pkEsc(acct.note)})</span>` : ''}</div>
+        <div class="pb-fold"><span class="pb-fold-open">▾ Tap to see the steps and caption</span><span class="pb-fold-close">▴ Tap to fold</span></div>
+      </summary>
+      <div class="pb-dest">
+        <div class="pb-hint">${pkEsc(PB_KIND[x.kind].hint)}</div>${warn}
+        ${fileHtml ? `<div class="pb-h">What to upload</div>${fileHtml}` : ''}
+        <div class="pb-h">How to post</div><ol class="pb-steps">${steps.map(s => `<li><span>${pkEsc(s)}</span></li>`).join('')}</ol>
+        ${caption ? `<div class="pb-h">Caption <button type="button" class="pb-copy" data-pb-copy="${capId}">Copy</button></div><div class="pb-cap" id="${capId}">${pkEsc(caption)}</div>` : ''}
+        ${music}
+      </div>
+    </details>
+    <label class="pb-done"><input type="checkbox" data-pb-done="${pkEsc(x.key)}" ${done ? 'checked' : ''}/> ${done ? 'Done ✓' : 'Done?'}</label>
+  </div>`;
 }
 function pbWire(root) {
   root.querySelectorAll('[data-pb-copy]').forEach(b => b.addEventListener('click', () => { const el = document.getElementById(b.dataset.pbCopy); if (el) pbCopyText(el.textContent, b); }));
   root.querySelectorAll('[data-pb-done]').forEach(c => c.addEventListener('change', () => { pkSetDone(c.dataset.pbDone, c.checked); renderPostBrief(); }));
-  root.querySelectorAll('[data-pb-jump]').forEach(b => b.addEventListener('click', () => { const el = document.getElementById(b.dataset.pbJump); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }));
+  root.querySelectorAll('details[data-pb-open]').forEach(d => d.addEventListener('toggle', () => { if (d.open) PB_OPEN[d.dataset.pbOpen] = true; else delete PB_OPEN[d.dataset.pbOpen]; }));
+  root.querySelectorAll('[data-pb-jump]').forEach(b => b.addEventListener('click', () => {
+    const wrap = document.getElementById(b.dataset.pbJump); if (!wrap) return;
+    const d = wrap.querySelector('details'); if (d) d.open = true;
+    wrap.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }));
 }
+/* The Post brief tile folds open/closed (remembered in this browser). */
+var PK_OPEN_KEY = 'p35_postbrief_open';
+function pkIsOpen() { try { return localStorage.getItem(PK_OPEN_KEY) === '1'; } catch(e) { return false; } }
+function pkApplyOpen(open) {
+  const card = document.getElementById('sec-posts'), body = document.getElementById('pkBody'), head = document.getElementById('pkToggle'), sum = document.getElementById('pkSummary');
+  if (!card || !body || !head) return;
+  card.classList.toggle('pk-open', open);
+  body.hidden = !open;
+  if (sum) sum.hidden = open;
+  head.setAttribute('aria-expanded', open ? 'true' : 'false');
+}
+function pkToggleOpen() { const open = !pkIsOpen(); try { localStorage.setItem(PK_OPEN_KEY, open ? '1' : '0'); } catch(e) {} pkApplyOpen(open); }
+(function pkWireToggle() {
+  const head = document.getElementById('pkToggle');
+  if (!head || head.dataset.wired) return;
+  head.dataset.wired = '1';
+  head.addEventListener('click', pkToggleOpen);
+  head.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pkToggleOpen(); } });
+  pkApplyOpen(pkIsOpen());
+})();
 function pkWeekDay(iso) { return POST_SCHEDULE && POST_SCHEDULE.week ? POST_SCHEDULE.week.find(w => w.dow === dayOfWeekIndex(iso)) : null; }
 function pkTrialChip(p) { return p.kind === 'trial' ? '<span class="pk-chip">Trial · non-followers</span>' : ''; }
 function renderPostBrief() {
@@ -5802,7 +5859,9 @@ function renderPostBrief() {
   const sub = iso === todayIso()
     ? `Schedule these today. They go out ${pbWhen(next) === 'Tomorrow' ? 'tomorrow' : 'on ' + pbDayName(next)}.`
     : `This is what goes out on ${pbDayName(next)}, the day after ${pbDayName(iso)}.`;
-  let html = `<div class="pb-head"><span class="pb-when">${pkEsc(pbWhen(next))}</span><span class="pb-day">${pkEsc(pbDayFull(next))}</span></div><div class="pb-sub">${pkEsc(sub)}</div>`;
+  const rel = pbWhen(next), relChip = /^(Today|Tomorrow|Yesterday)$/.test(rel) ? `<span class="pb-when">${pkEsc(rel)}</span>` : '';
+  const dayTxt = relChip ? `${rel} · ${pbDayFull(next)}` : pbDayFull(next);
+  let html = `<div class="pb-head">${relChip}<span class="pb-day">${pkEsc(pbDayFull(next))}</span></div><div class="pb-sub">${pkEsc(sub)}</div>`;
   const posts = pkPostsOn(next);
   const items = posts.flatMap(p => pbItems(p)).sort((a, b) => (a.time || '').localeCompare(b.time || ''));
   const notMade = posts.filter(p => !(p.platforms || []).length);
@@ -5812,19 +5871,27 @@ function renderPostBrief() {
   } else {
     const done = pkDone(), nDone = items.filter(x => done[x.key]).length;
     if (items.length) {
-      html += `<div class="pb-glance"><div class="pb-glance-h">${pkEsc(pbDayName(next))}’s list · ${items.length} ${items.length === 1 ? 'post' : 'posts'} <span class="pb-glance-count">${nDone} of ${items.length} done</span></div>${items.map((x, i) => {
+      html += `<div class="pb-glance"><div class="pb-glance-h">${pkEsc(pbDayName(next))}’s list · ${items.length} ${items.length === 1 ? 'post' : 'posts'} <span class="pb-glance-count">${nDone} of ${items.length} done</span></div><div class="pb-glance-list">${items.map((x, i) => {
         const d = !!done[x.key];
         return `<div class="pb-glance-row${d ? ' is-done' : ''}"><input type="checkbox" aria-label="Done: ${pkEsc(x.label)}" data-pb-done="${pkEsc(x.key)}" ${d ? 'checked' : ''}/>
           <span class="pb-glance-time">${pkEsc(pbTimeText(x.time))}</span>
           <button type="button" class="pb-glance-what" data-pb-jump="pbpost-${i + 1}">${i + 1}. ${pkEsc(x.label)} — ${pkEsc(x.kind === 'trial' ? x.heading : pbShort(x.post))}<small>${pkEsc(x.platform)} · ${pkEsc(pbAccount(x.account).name)}</small></button></div>`;
-      }).join('')}</div>`;
+      }).join('')}</div></div>`;
     }
+    if (items.length) html += `<div class="pb-section-h">Posts <span>Tap a post to open it. Tap again to fold it.</span></div>`;
     html += items.map((x, i) => pbCardHtml(x, i + 1)).join('');
     html += notMade.map(p => `<div class="pb-post pb-off" style="--pb-c:#374151"><div class="pb-top"><span class="pb-type">Not ready yet</span><h3 class="pb-title">${pkEsc(p.title)}</h3><div class="pb-warn">This one isn’t made yet, so there is nothing to post.</div></div></div>`).join('');
   }
   html += `<div class="pb-tz">Times are ${pkEsc(POST_SCHEDULE.timezone || 'local time')}.</div>`;
   body.innerHTML = html;
   pbWire(body);
+  const sumBox = document.getElementById('pkSummary');
+  if (sumBox) {
+    const done = pkDone(), n = items.length, nd = items.filter(x => done[x.key]).length;
+    sumBox.innerHTML = n
+      ? `<strong>${pkEsc(dayTxt)}</strong> — ${n} ${n === 1 ? 'post' : 'posts'} to schedule · ${nd} of ${n} done. <span class="pb-mini-hint">Tap “Post brief” to open.</span>`
+      : `<strong>${pkEsc(dayTxt)}</strong> — nothing to post.`;
+  }
 }
 function renderPostCadence() {
   const box = document.getElementById('pkWeek');
