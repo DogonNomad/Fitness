@@ -2104,6 +2104,39 @@
   .pk-chip.pk-theme { font-size: 9.5px; }
   .pk-day-stories { font-size: 11.5px; color: var(--ink-faint); margin-top: 4px; }
 
+
+  /* Post brief: this week's checklist (circle = not posted, check = posted) + drill-down kits */
+  .pk-wl-sum { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 4px 0 10px; font-size: 14px; }
+  .pk-wl-bar { flex: 1; min-width: 90px; max-width: 220px; height: 6px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+  .pk-wl-bar i { display: block; height: 100%; background: var(--green); }
+  .pk-wl-day { margin-top: 14px; }
+  .pk-wl-dh { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-dim); border-bottom: 1px solid var(--line); padding-bottom: 4px; }
+  .pk-wl-day.is-today .pk-wl-dh { color: var(--content); }
+  .pk-wl-none { color: var(--ink-faint); font-size: 13px; padding: 6px 2px 0; }
+  .pk-wl-post { border: 1px solid var(--line); border-radius: 12px; background: var(--surface-3); margin-top: 8px; }
+  .pk-wl-post > summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto; gap: 4px 10px; align-items: center; padding: 9px 12px; }
+  .pk-wl-post > summary::-webkit-details-marker { display: none; }
+  .pk-wl-post > summary .pk-sum-tags { grid-column: 3 / 5; margin-top: 0; }
+  .pk-wl-title { font-size: 14px; font-weight: 600; line-height: 1.3; overflow-wrap: anywhere; }
+  .pk-wl-post.is-posted .pk-wl-title { text-decoration: line-through; opacity: .6; }
+  .pk-wl-chev { font-size: 12px; color: var(--ink-dim); transition: transform 200ms var(--ease-out, ease); }
+  .pk-wl-post[open] .pk-wl-chev { transform: rotate(180deg); }
+  .pk-wl-body { border-top: 1px dashed var(--line); padding: 4px 12px 12px; }
+  .pk-tick { width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--ink-faint); background: transparent; color: #fff; font-size: 14px; font-weight: 700; line-height: 1; display: inline-grid; place-items: center; padding: 0; cursor: pointer; }
+  .pk-tick:hover { border-color: var(--green); }
+  .pk-tick.on { background: var(--green); border-color: var(--green); }
+  .pk-tick:focus-visible { outline: 2px solid var(--content); outline-offset: 2px; }
+  .pk-plat-head .pk-done + .pk-done { margin-left: 10px; }
+  .pk-acct { color: var(--ink-dim); }
+  :root[data-theme="day"] .pk-wl-post { background: rgba(255,255,255,0.6); }
+  :root[data-theme="sunset"] .pk-card .pk-wl-post { background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.14); }
+  :root[data-theme="sunset"] .pk-card .pk-tick { border-color: rgba(255,255,255,0.7); }
+  :root[data-theme="sunset"] .pk-card .pk-tick.on { border-color: #7ef0a0; background: #2f9e5a; }
+  :root[data-theme="sunset"] .pk-card .pk-wl-dh,
+  :root[data-theme="sunset"] .pk-card .pk-wl-none,
+  :root[data-theme="sunset"] .pk-card .pk-acct { color: rgba(255,255,255,0.86) !important; }
+  @media (max-width: 560px) { .pk-wl-post > summary { grid-template-columns: auto minmax(0, 1fr) auto; } .pk-wl-post > summary .pk-sum-time { grid-column: 2; } .pk-wl-post > summary .pk-wl-title { grid-column: 1 / -1; } .pk-wl-post > summary .pk-sum-tags { grid-column: 1 / -1; } }
+
   /* Post brief / cadence on the Sunset theme: light text on the dark glass cards */
   :root[data-theme="sunset"] .pk-card,
   :root[data-theme="sunset"] .pk-card div,
@@ -5600,22 +5633,28 @@ function pkEsc(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, c => (
 function pkDayLabel(iso) { return parseIso(iso).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }); }
 function pkDone() { try { return JSON.parse(localStorage.getItem(PK_DONE_KEY) || '{}'); } catch(e) { return {}; } }
 function pkSetDone(key, val) { const d = pkDone(); if (val) d[key] = true; else delete d[key]; try { localStorage.setItem(PK_DONE_KEY, JSON.stringify(d)); } catch(e) {} }
+var PK_POSTED_KEY = 'p35_postkit_posted';
+function pkPosted() { try { return JSON.parse(localStorage.getItem(PK_POSTED_KEY) || '{}'); } catch(e) { return {}; } }
+function pkSetPosted(key, val) { const d = pkPosted(); if (val) d[key] = true; else delete d[key]; try { localStorage.setItem(PK_POSTED_KEY, JSON.stringify(d)); } catch(e) {} }
 function pkPostsOn(iso) { return POST_SCHEDULE ? POST_SCHEDULE.posts.filter(p => p.date === iso).sort((a, b) => (a.time || '').localeCompare(b.time || '')) : []; }
 var PK_STATUS = { ready: 'Ready', decide: 'Decide first', 'not-produced': 'Not produced yet' };
 
 function pkPlatformHtml(post, pl, i) {
   const key = `${post.id}|${i}`;
   const done = !!pkDone()[key];
+  const posted = !!pkPosted()[key];
   const rows = [];
+  rows.push(`<div class="pk-row"><span class="k">Account</span><strong>${pkEsc(pl.platform)}</strong> · ${pkEsc(pl.account || '')}</div>`);
+  rows.push(`<div class="pk-row"><span class="k">Format · goes live</span>${pkEsc(pl.format || '')} · ${pkEsc(pkDayLabel(post.date))} ${pkEsc(pl.time || post.time || '')}</div>`);
   if (pl.files) rows.push(`<div class="pk-row"><span class="k">Files</span><span class="pk-path">${pkEsc(pl.files)}</span></div>`);
   if (pl.title) rows.push(`<div class="pk-row"><span class="k">Title</span>${pkEsc(pl.title)}</div>`);
   if (pl.caption) rows.push(`<div class="pk-row"><span class="k">Caption <button type="button" class="pk-copy" data-pk-copy="${pkEsc(key)}">Copy</button></span><div class="pk-caption" id="pkcap-${pkEsc(key)}">${pkEsc(pl.caption)}</div></div>`);
   if (pl.music) rows.push(`<div class="pk-row"><span class="k">Music</span>${pkEsc(pl.music)}</div>`);
-  if (pl.steps && pl.steps.length) rows.push(`<div class="pk-row"><span class="k">Steps</span><ol class="pk-steps">${pl.steps.map(x => `<li>${pkEsc(x)}</li>`).join('')}</ol></div>`);
+  if (pl.steps && pl.steps.length) rows.push(`<div class="pk-row"><span class="k">Steps to post</span><ol class="pk-steps">${pl.steps.map(x => `<li>${pkEsc(x)}</li>`).join('')}</ol></div>`);
   return `<div class="pk-plat">
-    <div class="pk-plat-head"><strong>${pkEsc(pl.platform)}</strong><span>${pkEsc(pl.account || '')}</span>
-      <span class="pk-when">${pkEsc(pl.time || post.time || '')} · ${pkEsc(pl.format || '')}</span>
-      <label class="pk-done"><input type="checkbox" data-pk-done="${pkEsc(key)}" ${done ? 'checked' : ''}/> scheduled</label></div>
+    <div class="pk-plat-head"><strong>${pkEsc(pl.platform)}</strong>
+      <label class="pk-done"><input type="checkbox" data-pk-done="${pkEsc(key)}" ${done ? 'checked' : ''}/> scheduled</label>
+      <label class="pk-done"><input type="checkbox" data-pk-posted="${pkEsc(key)}" ${posted ? 'checked' : ''}/> posted</label></div>
     ${rows.join('')}</div>`;
 }
 function pkPostHtml(post, full) {
@@ -5629,13 +5668,68 @@ function pkPostHtml(post, full) {
   const warn = post.status === 'not-produced' ? `<div class="pk-summary" style="color:var(--red)">Not ready to schedule — produce it first.</div>` : '';
   return `<div class="pk-post">${head}${sum}${warn}${plats}</div>`;
 }
+/* ----- This week's checklist (inside the Post brief dropdown) ----- */
+var PK_OPEN_POSTS = {};
+function pkWeekStart(iso) { return pkAddDays(iso, -dayOfWeekIndex(iso)); }   // Sunday, same as the Week tab
+function pkKeys(p) { return (p.platforms && p.platforms.length) ? p.platforms.map((_, i) => `${p.id}|${i}`) : [`${p.id}|post`]; }
+function pkPostState(p) {
+  const done = pkDone(), posted = pkPosted(), keys = pkKeys(p);
+  return { allPosted: keys.every(k => posted[k]), allSched: keys.every(k => posted[k] || done[k]) };
+}
+function pkWeekCounts(iso) {
+  const start = pkWeekStart(iso), end = pkAddDays(start, 6);
+  const wp = POST_SCHEDULE.posts.filter(p => p.date >= start && p.date <= end);
+  let posted = 0, sched = 0;
+  wp.forEach(p => { const s = pkPostState(p); if (s.allPosted) posted++; else if (s.allSched) sched++; });
+  return { n: wp.length, posted, sched, togo: wp.length - posted - sched };
+}
+function pkWeekPostHtml(p, tomorrow) {
+  const s = pkPostState(p);
+  const stat = s.allPosted ? '<span class="pk-chip ok">✓ posted</span>'
+    : s.allSched ? '<span class="pk-chip ok">scheduled</span>'
+    : p.status === 'ready' ? (p.date === tomorrow ? '<span class="pk-chip warn">schedule today</span>' : '<span class="pk-chip ok">ready</span>')
+    : p.status === 'decide' ? '<span class="pk-chip warn">decide first</span>' : '<span class="pk-chip bad">not produced</span>';
+  const nets = [...new Set((p.platforms || []).map(x => x.platform === 'Instagram' ? 'IG' : x.platform))];
+  const sum = p.summary ? `<div class="pk-summary">${pkEsc(p.summary)}</div>` : '';
+  const warn = p.status === 'not-produced' ? `<div class="pk-summary" style="color:var(--red)">Not ready to schedule — produce it first.</div>` : '';
+  const plats = (p.platforms || []).map((pl, i) => pkPlatformHtml(p, pl, i)).join('');
+  return `<details class="pk-wl-post${s.allPosted ? ' is-posted' : ''}" data-pk-open="${pkEsc(p.id)}"${PK_OPEN_POSTS[p.id] ? ' open' : ''}>
+    <summary><button type="button" class="pk-tick${s.allPosted ? ' on' : ''}" data-pk-tick="${pkEsc(p.id)}" aria-pressed="${s.allPosted}" aria-label="${s.allPosted ? 'Posted. Mark as not posted' : 'Mark as posted'}">${s.allPosted ? '✓' : ''}</button>
+      <span class="pk-sum-time">${pkEsc(p.time)}</span><span class="pk-wl-title">${pkEsc(p.title)}</span><span class="pk-wl-chev" aria-hidden="true">▾</span>
+      <span class="pk-sum-tags"><span class="pk-chip">${pkEsc(p.series)}</span>${pkTrialChip(p)}${nets.length ? `<span class="pk-chip">${pkEsc(nets.join(' + '))}</span>` : ''}${stat}</span></summary>
+    <div class="pk-wl-body">${sum}${warn}${plats}</div></details>`;
+}
+function pkWeekListHtml(iso, tomorrow) {
+  const start = pkWeekStart(iso), today = todayIso(), c = pkWeekCounts(iso);
+  const pct = c.n ? Math.round(100 * c.posted / c.n) : 0;
+  let html = `<div class="pk-wl-sum"><strong>${c.posted} of ${c.n} posted</strong><span class="pk-wl-bar"><i style="width:${pct}%"></i></span><span class="pk-chip ok">${c.sched} scheduled</span><span class="pk-chip${c.togo ? ' warn' : ''}">${c.togo} to go</span></div>`;
+  for (let i = 0; i < 7; i++) {
+    const d = pkAddDays(start, i), posts = pkPostsOn(d), wd = pkWeekDay(d);
+    const tag = d === today ? ' · today' : d === tomorrow ? ' · tomorrow' : '';
+    const theme = wd ? `<span class="pk-chip pk-theme">${pkEsc(wd.theme)}</span>` : '';
+    const body = posts.length ? posts.map(p => pkWeekPostHtml(p, tomorrow)).join('')
+      : `<div class="pk-wl-none">${wd ? (wd.theme === 'Stories only' ? 'No feed post' : pkEsc(wd.theme) + ' slot · nothing scheduled') : '—'}</div>`;
+    html += `<div class="pk-wl-day${d === today ? ' is-today' : ''}"><div class="pk-wl-dh">${pkEsc(pkDayLabel(d))}${tag} ${theme}</div>${body}</div>`;
+  }
+  return html;
+}
 function pkWire(root) {
   root.querySelectorAll('[data-pk-copy]').forEach(b => b.addEventListener('click', () => {
     const el = document.getElementById('pkcap-' + b.dataset.pkCopy);
     if (!el) return;
     navigator.clipboard && navigator.clipboard.writeText(el.textContent).then(() => { b.textContent = 'Copied'; setTimeout(() => b.textContent = 'Copy', 1400); });
   }));
-  root.querySelectorAll('[data-pk-done]').forEach(c => c.addEventListener('change', () => { pkSetDone(c.dataset.pkDone, c.checked); try { const iso = activeDate(); renderPostSummary(iso, pkAddDays(iso, 1)); } catch(e) {} }));
+  root.querySelectorAll('[data-pk-done]').forEach(c => c.addEventListener('change', () => { pkSetDone(c.dataset.pkDone, c.checked); try { renderPostBrief(); } catch(e) {} }));
+  root.querySelectorAll('[data-pk-posted]').forEach(c => c.addEventListener('change', () => { pkSetPosted(c.dataset.pkPosted, c.checked); try { renderPostBrief(); } catch(e) {} }));
+  root.querySelectorAll('[data-pk-tick]').forEach(b => b.addEventListener('click', e => {
+    e.preventDefault(); e.stopPropagation();
+    const p = POST_SCHEDULE && POST_SCHEDULE.posts.find(x => x.id === b.dataset.pkTick);
+    if (!p) return;
+    const on = !pkPostState(p).allPosted;
+    pkKeys(p).forEach(k => pkSetPosted(k, on));
+    try { renderPostBrief(); } catch(e2) {}
+  }));
+  root.querySelectorAll('details[data-pk-open]').forEach(d => d.addEventListener('toggle', () => { if (d.open) PK_OPEN_POSTS[d.dataset.pkOpen] = true; else delete PK_OPEN_POSTS[d.dataset.pkOpen]; }));
 }
 function pkWeekDay(iso) { return POST_SCHEDULE && POST_SCHEDULE.week ? POST_SCHEDULE.week.find(w => w.dow === dayOfWeekIndex(iso)) : null; }
 function pkTrialChip(p) { return p.kind === 'trial' ? '<span class="pk-chip">Trial · non-followers</span>' : ''; }
@@ -5674,7 +5768,8 @@ function renderPostSummary(iso, tomorrow) {
   const posts = pkPostsOn(tomorrow), todays = pkPostsOn(iso);
   const done = pkDone();
   const isToday = iso === todayIso();
-  let html = '';
+  const wc = pkWeekCounts(iso);
+  let html = `<div class="pk-sum-meta"><strong>This week: ${wc.posted} of ${wc.n} posted</strong>${wc.sched ? ` · ${wc.sched} scheduled` : ''}</div>`;
   const wd = pkWeekDay(tomorrow);
   if (todays.length) html += `<div class="pk-sum-live"><strong>${isToday ? 'Live today' : 'Live ' + pkEsc(pkDayLabel(iso))}:</strong> ${[...new Set(todays.map(p => p.time))].map(pkEsc).join(', ')} · ${todays.length} post${todays.length > 1 ? 's' : ''}</div>`;
   if (posts.length) {
@@ -5691,7 +5786,7 @@ function renderPostSummary(iso, tomorrow) {
     html += posts.map(p => {
       const nets = [...new Set((p.platforms || []).map(x => x.platform))];
       const all = (p.platforms || []).length && (p.platforms || []).every((_, i) => done[`${p.id}|${i}`]);
-      const stat = p.status === 'ready' ? (all ? '<span class="pk-chip ok">✓ scheduled</span>' : '<span class="pk-chip ok">ready</span>')
+      const stat = pkPostState(p).allPosted ? '<span class="pk-chip ok">✓ posted</span>' : p.status === 'ready' ? (all ? '<span class="pk-chip ok">✓ scheduled</span>' : '<span class="pk-chip ok">ready</span>')
                  : p.status === 'decide' ? '<span class="pk-chip warn">decide first</span>' : '<span class="pk-chip bad">not produced</span>';
       return `<div class="pk-sum-item"><span class="pk-sum-time">${pkEsc(p.time)}</span><span class="pk-sum-title">${pkEsc(p.title)}</span>
         <span class="pk-sum-tags"><span class="pk-chip">${pkEsc(p.series)}</span>${pkTrialChip(p)}${nets.length ? `<span class="pk-chip">${pkEsc(nets.map(n => n === 'Instagram' ? 'IG' : n).join(' + '))}</span>` : ''}${stat}</span></div>`;
@@ -5715,22 +5810,14 @@ function renderPostBrief() {
   const iso = activeDate();
   const tomorrow = pkAddDays(iso, 1);
   const isToday = iso === todayIso();
-  document.getElementById('pkTitle').textContent = `Post brief · for ${pkDayLabel(tomorrow)}`;
-  document.getElementById('pkLede').textContent = isToday
-    ? "Tomorrow's post kits. Schedule them today."
-    : `Post kits for ${pkDayLabel(tomorrow)} (the day after ${pkDayLabel(iso)}).`;
+  const wkStart = pkWeekStart(iso);
+  document.getElementById('pkTitle').textContent = `Post brief · ${pkDayLabel(wkStart)} – ${pkDayLabel(pkAddDays(wkStart, 6))}`;
+  document.getElementById('pkLede').textContent = "Every post this week. Tap the circle when a post is live. Tap a post for its account, caption and steps. Posts for tomorrow say “schedule today”.";
   const todays = pkPostsOn(iso);
   live.innerHTML = todays.length
     ? `<div class="pk-live"><strong>${isToday ? 'Going live today' : 'Going live ' + pkEsc(pkDayLabel(iso))}:</strong> ${todays.map(p => `${pkEsc(p.time)} ${pkEsc(p.title)}`).join(' · ')}</div>`
     : '';
-  const posts = pkPostsOn(tomorrow);
-  if (posts.length) {
-    body.innerHTML = posts.map(p => pkPostHtml(p, true)).join('');
-  } else {
-    const next = POST_SCHEDULE.posts.filter(p => p.date > tomorrow).sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time))[0];
-    body.innerHTML = `<div class="pk-empty">Nothing to post on ${pkEsc(pkDayLabel(tomorrow))}.</div>` +
-      (next ? `<div class="pk-next">Next: <strong>${pkEsc(pkDayLabel(next.date))} ${pkEsc(next.time)}</strong> · ${pkEsc(next.title)}. Its kit shows here on ${pkEsc(pkDayLabel(pkAddDays(next.date, -1)))}.</div>` : '');
-  }
+  body.innerHTML = pkWeekListHtml(iso, tomorrow);
   body.insertAdjacentHTML('beforeend', pkStoriesHtml(tomorrow));
   pkWire(body);
   renderPostSummary(iso, tomorrow);
