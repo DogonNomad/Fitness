@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01",
+ "updated": "2026-12-02",
  "timezone": "UTC−5 (New York / Medellín)",
  "howItWorks": "Each day the tracker shows tomorrow's full post kits, so you can schedule them the day before.",
  "cadence": [
@@ -14,9 +14,9 @@
    "what": "Fitness — full winner on the fitness account (L-Sit progress, pistol tutorials, gym highlights)"
   },
   {
-   "day": "Wed",
-   "time": "10:00",
-   "what": "Apnea — weekly breath-hold episode"
+   "day": "Fri",
+   "time": "18:00",
+   "what": "Free Dive Friday — one Apnea Series episode a week. Tested first as Short vs Full Trial Reels (Tuesday, 10:00 and 12:30; first week Wednesday), judged Thursday after 13:00 on % of video watched, then shares, saves and follows. The winner posts Friday 18:00."
   },
   {
    "day": "Sat",
@@ -65,6 +65,46 @@
       "Upload as a Reel → turn on Trial (non-followers only).",
       "Turn OFF auto-share — the full version goes on the fitness account instead.",
       "Schedule for 10:00."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fdf-ep01-trials",
+   "date": "2026-12-02",
+   "time": "10:00",
+   "series": "Apnea",
+   "status": "ready",
+   "kind": "trial",
+   "title": "Free Dive Friday · Ep 01 — Trial Reels: Short vs Full (non-followers only)",
+   "summary": "Length test for this Friday's Free Dive Friday episode: the 41 s trial cut at 10:00 vs the full 1:55 at 12:30, both V1 Conscious. First week only, so the trials get ~48 h (judge Fri Dec 4 after 13:00).",
+   "platforms": [
+    {
+     "platform": "Instagram",
+     "account": "@divewithroland",
+     "format": "Trial Reel · Short · 41 s",
+     "time": "10:00",
+     "files": "content/finished/Apnea Series/Episode 01 - Fifteen Seconds/Trial Cuts/Episode 01 - Fifteen Seconds (V1 - Conscious) (Trial).mp4",
+     "caption": "Five years ago, I could only hold my breath for fifteen seconds. Pools, the ocean, whenever I could — no plan, no structure, just trying again and again. And little by little, the number moved.\n\nThis series is that journey, one dive at a time. Every video starts when I go under and ends when I surface. No tank. No bubbles. Just the clock.\n\nEpisode 1. How long do you think you can hold your breath? Guess in the comments 👇\n\n#freedivefriday #freediving #apnea #breathhold #divewithroland",
+     "music": "Already in the video (Epidemic Sound; V1 Conscious for both cuts, so length is the only test).",
+     "steps": [
+      "Upload as a Reel → turn on Trial.",
+      "Turn OFF auto-share.",
+      "Paste the caption.",
+      "Schedule for 10:00."
+     ]
+    },
+    {
+     "platform": "Instagram",
+     "account": "@divewithroland",
+     "format": "Trial Reel · Full · 1:55",
+     "time": "12:30",
+     "files": "content/finished/Apnea Series/Episode 01 - Fifteen Seconds/Episode 01 - Fifteen Seconds (V1 - Conscious).mp4",
+     "caption": "Five years ago, I could only hold my breath for fifteen seconds. Pools, the ocean, whenever I could — no plan, no structure, just trying again and again. And little by little, the number moved.\n\nThis series is that journey, one dive at a time. Every video starts when I go under and ends when I surface. No tank. No bubbles. Just the clock.\n\nEpisode 1. How long do you think you can hold your breath? Guess in the comments 👇\n\n#freedivefriday #freediving #apnea #breathhold #divewithroland",
+     "music": "Already in the video (Epidemic Sound; V1 Conscious for both cuts, so length is the only test).",
+     "steps": [
+      "Same as the Short.",
+      "Schedule for 12:30."
      ]
     }
    ]
@@ -150,6 +190,47 @@
       "Add a sound, then lower its volume so the whooshes still come through.",
       "Paste the caption.",
       "Schedule for 10:00."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fdf-ep01",
+   "date": "2026-12-04",
+   "time": "18:00",
+   "series": "Apnea",
+   "status": "decide",
+   "title": "Free Dive Friday · Ep 01 — Fifteen Seconds (winner: Short or Full)",
+   "summary": "Friday 18:00 is the weekly Free Dive Friday slot. Judge the 2 Trial Reels Fri Dec 4 after 13:00: compare % of the video watched (not raw watch time, the full cut always wins that), then shares, saves and follows. Post the winner.",
+   "platforms": [
+    {
+     "platform": "Instagram",
+     "account": "@divewithroland",
+     "format": "Reel · the winner (Short or Full)",
+     "time": "18:00",
+     "files": "content/finished/Apnea Series/Episode 01 - Fifteen Seconds/Trial Cuts/Episode 01 - Fifteen Seconds (V1 - Conscious) (Trial).mp4  (Short, 41 s)   or   content/finished/Apnea Series/Episode 01 - Fifteen Seconds/Episode 01 - Fifteen Seconds (V1 - Conscious).mp4  (Full, 1:55)  — the winner",
+     "caption": "Five years ago, I could only hold my breath for fifteen seconds. Pools, the ocean, whenever I could — no plan, no structure, just trying again and again. And little by little, the number moved.\n\nThis series is that journey, one dive at a time. Every video starts when I go under and ends when I surface. No tank. No bubbles. Just the clock.\n\nEpisode 1. How long do you think you can hold your breath? Guess in the comments 👇\n\n#freedivefriday #freediving #apnea #breathhold #divewithroland",
+     "music": "Already in the video (Epidemic Sound).",
+     "steps": [
+      "Fri Dec 4 after 13:00: compare the 2 Trial Reels in Insights.",
+      "Upload the winning cut as a normal Reel (not a Trial).",
+      "Paste the caption.",
+      "Schedule for 18:00."
+     ]
+    },
+    {
+     "platform": "TikTok",
+     "account": "your TikTok (confirm which account)",
+     "format": "Video · 1:55",
+     "time": "18:00",
+     "files": "content/finished/Apnea Series/Episode 01 - Fifteen Seconds - TikTok/Episode 01 - Fifteen Seconds (V1 - Conscious) - TikTok.mp4",
+     "caption": "Five years ago I could hold my breath for 15 seconds ⏱️ This series is the journey, one dive at a time. No tank, no bubbles, just the clock. How long can you hold yours?\n\n#freedivefriday #freediving #apnea #breathhold #underwater",
+     "music": "Epidemic Sound track — keep it if your Epidemic plan covers TikTok; if not, mute it and add a TikTok sound.",
+     "steps": [
+      "Only if the Full version won (the TikTok file is the full 1:55).",
+      "Upload the TikTok file.",
+      "Paste the caption.",
+      "Schedule for 18:00."
      ]
     }
    ]
@@ -250,45 +331,6 @@
    ]
   },
   {
-   "id": "apnea-ep01-trials",
-   "date": "2026-12-07",
-   "time": "10:00",
-   "series": "Apnea",
-   "status": "ready",
-   "title": "Apnea Ep 01 — Trial Reels: 2 music versions (non-followers only)",
-   "summary": "Music test for Wednesday's episode: V1 'Conscious' vs V2 'Cadence', same 40 s trial cut. Spanish voiceover, English captions on screen.",
-   "platforms": [
-    {
-     "platform": "Instagram",
-     "account": "@divewithroland",
-     "format": "Trial Reel · V1 Conscious · 40 s",
-     "time": "10:00",
-     "files": "content/finished/Apnea Series/Episode 01 - Fifteen Seconds/Trial Cuts/Episode 01 - Fifteen Seconds (V1 - Conscious) (Trial).mp4",
-     "caption": "Five years ago, I could only hold my breath for fifteen seconds. Pools, the ocean, whenever I could — no plan, no structure, just trying again and again. And little by little, the number moved.\n\nThis series is that journey, one dive at a time. Every video starts when I go under and ends when I surface. No tank. No bubbles. Just the clock.\n\nEpisode 1. How long do you think you can hold your breath? Guess in the comments 👇\n\n#freediving #apnea #breathhold #freedivingtraining #divewithroland",
-     "music": "Already in the video.",
-     "steps": [
-      "Upload as a Reel → turn on Trial.",
-      "Turn OFF auto-share.",
-      "Schedule for 10:00."
-     ]
-    },
-    {
-     "platform": "Instagram",
-     "account": "@divewithroland",
-     "format": "Trial Reel · V2 Cadence · 40 s",
-     "time": "10:30",
-     "files": "content/finished/Apnea Series/Episode 01 - Fifteen Seconds/Trial Cuts/Episode 01 - Fifteen Seconds (V2 - Cadence) (Trial).mp4",
-     "caption": "Five years ago, I could only hold my breath for fifteen seconds. Pools, the ocean, whenever I could — no plan, no structure, just trying again and again. And little by little, the number moved.\n\nThis series is that journey, one dive at a time. Every video starts when I go under and ends when I surface. No tank. No bubbles. Just the clock.\n\nEpisode 1. How long do you think you can hold your breath? Guess in the comments 👇\n\n#freediving #apnea #breathhold #freedivingtraining #divewithroland",
-     "music": "Already in the video.",
-     "steps": [
-      "Same as V1.",
-      "Schedule for 10:30."
-     ]
-    }
-   ],
-   "kind": "trial"
-  },
-  {
    "id": "fit-mon-1207",
    "date": "2026-12-07",
    "time": "10:00",
@@ -338,40 +380,41 @@
    ]
   },
   {
-   "id": "apnea-ep01",
-   "date": "2026-12-09",
+   "id": "fdf-ep02-trials",
+   "date": "2026-12-08",
    "time": "10:00",
    "series": "Apnea",
-   "status": "decide",
-   "title": "Apnea Ep 01 — Fifteen Seconds (winning music version, full)",
-   "summary": "Judge the 2 Trial Reels Tuesday evening (watch time first, then comments). Post the winner's full 1:55 episode.",
+   "status": "ready",
+   "kind": "trial",
+   "title": "Free Dive Friday · Ep 02 — Trial Reels: Short vs Full (non-followers only)",
+   "summary": "Length test for Friday's episode: the 58 s trial cut at 10:00 vs the full 2:00 at 12:30, both V1 Conscious. Judge Thu Dec 10 after 13:00.",
    "platforms": [
     {
      "platform": "Instagram",
      "account": "@divewithroland",
-     "format": "Reel · 1:55 · 9:16",
+     "format": "Trial Reel · Short · 58 s",
      "time": "10:00",
-     "files": "content/finished/Apnea Series/Episode 01 - Fifteen Seconds/Episode 01 - Fifteen Seconds (V1 - Conscious | V2 - Cadence — the winner).mp4",
-     "caption": "Five years ago, I could only hold my breath for fifteen seconds. Pools, the ocean, whenever I could — no plan, no structure, just trying again and again. And little by little, the number moved.\n\nThis series is that journey, one dive at a time. Every video starts when I go under and ends when I surface. No tank. No bubbles. Just the clock.\n\nEpisode 1. How long do you think you can hold your breath? Guess in the comments 👇\n\n#freediving #apnea #breathhold #freedivingtraining #divewithroland",
-     "music": "Already in the video (Epidemic Sound).",
+     "files": "content/finished/Apnea Series/Episode 02 - Why I Train This/Trial Cuts/Episode 02 - Why I Train This (V1 - Conscious) (Trial).mp4",
+     "caption": "Episode 2. Scuba is my passion. This is my training. One breath, no noise — calm is a skill, and it transfers to everything.\n\n#freedivefriday #freediving #apnea #breathhold #divewithroland",
+     "music": "Already in the video (Epidemic Sound; V1 Conscious for both cuts, so length is the only test).",
      "steps": [
-      "Tuesday evening: compare the 2 Trial Reels in Insights.",
-      "Upload the winner's full episode as a Reel.",
+      "Upload as a Reel → turn on Trial.",
+      "Turn OFF auto-share.",
+      "Paste the caption.",
       "Schedule for 10:00."
      ]
     },
     {
-     "platform": "TikTok",
-     "account": "your TikTok (confirm which account)",
-     "format": "Video · 1:55",
-     "time": "10:00",
-     "files": "content/finished/Apnea Series/Episode 01 - Fifteen Seconds - TikTok/Episode 01 - Fifteen Seconds (winner) - TikTok.mp4",
-     "caption": "Five years ago I could hold my breath for 15 seconds ⏱️ This series is the journey, one dive at a time. No tank, no bubbles, just the clock. How long can you hold yours?\n\n#freediving #apnea #breathhold #freedivetok #underwater",
-     "music": "Epidemic Sound track — keep it if your Epidemic plan covers TikTok; if not, mute it and add a TikTok sound.",
+     "platform": "Instagram",
+     "account": "@divewithroland",
+     "format": "Trial Reel · Full · 2:00",
+     "time": "12:30",
+     "files": "content/finished/Apnea Series/Episode 02 - Why I Train This/Episode 02 - Why I Train This (V1 - Conscious).mp4",
+     "caption": "Episode 2. Scuba is my passion. This is my training. One breath, no noise — calm is a skill, and it transfers to everything.\n\n#freedivefriday #freediving #apnea #breathhold #divewithroland",
+     "music": "Already in the video (Epidemic Sound; V1 Conscious for both cuts, so length is the only test).",
      "steps": [
-      "Upload the winner.",
-      "Paste the caption.",
-      "Schedule for 10:00."
+      "Same as the Short.",
+      "Schedule for 12:30."
      ]
     }
    ]
@@ -395,6 +438,32 @@
    "title": "L-Sit Week 03 — progress Reel",
    "summary": "Needs this week's L-Sit footage. Same format as Week 02 + a Week 1 vs Week 3 split. Trial Reel(s) on @divewithroland ~2 days before; the full winner on the fitness account.",
    "platforms": []
+  },
+  {
+   "id": "fdf-ep02",
+   "date": "2026-12-11",
+   "time": "18:00",
+   "series": "Apnea",
+   "status": "decide",
+   "title": "Free Dive Friday · Ep 02 — Why I Train This (winner: Short or Full)",
+   "summary": "Judge the 2 Trial Reels Thu Dec 10 after 13:00 (% watched, then shares, saves, follows). Schedule the winner Thursday for Friday 18:00 (the scuba winner goes out at 10:00 the same day).",
+   "platforms": [
+    {
+     "platform": "Instagram",
+     "account": "@divewithroland",
+     "format": "Reel · the winner (Short or Full)",
+     "time": "18:00",
+     "files": "content/finished/Apnea Series/Episode 02 - Why I Train This/Trial Cuts/Episode 02 - Why I Train This (V1 - Conscious) (Trial).mp4  (Short, 58 s)   or   content/finished/Apnea Series/Episode 02 - Why I Train This/Episode 02 - Why I Train This (V1 - Conscious).mp4  (Full, 2:00)  — the winner",
+     "caption": "Episode 2. Scuba is my passion. This is my training. One breath, no noise — calm is a skill, and it transfers to everything.\n\n#freedivefriday #freediving #apnea #breathhold #divewithroland",
+     "music": "Already in the video (Epidemic Sound).",
+     "steps": [
+      "Thu Dec 10 after 13:00: compare the 2 Trial Reels in Insights.",
+      "Upload the winning cut as a normal Reel (not a Trial).",
+      "Paste the caption.",
+      "Schedule for 18:00."
+     ]
+    }
+   ]
   },
   {
    "id": "scuba-v05",
@@ -427,13 +496,13 @@
    "platforms": []
   },
   {
-   "id": "apnea-ep02",
-   "date": "2026-12-16",
-   "time": "10:00",
+   "id": "fdf-ep03",
+   "date": "2026-12-18",
+   "time": "18:00",
    "series": "Apnea",
    "status": "not-produced",
-   "title": "Apnea Ep 02",
-   "summary": "Next breath-hold episode (scripts coming).",
+   "title": "Free Dive Friday · Ep 03",
+   "summary": "Next breath-hold episode (not edited yet). Its Short vs Full Trial Reels go out Tue Dec 15.",
    "platforms": []
   }
  ],
@@ -471,10 +540,9 @@
   {
    "dow": 3,
    "day": "Wed",
-   "theme": "Apnea",
-   "feed": "Apnea · weekly breath-hold episode (10:00)",
+   "theme": "Stories only",
+   "feed": "No feed post (Free Dive Friday trial Reels run Tue/Wed)",
    "stories": [
-    "10:30 · Share today's episode to your Story",
     "18:00 · Your number this week (hold time) + a slider sticker 'How long can you hold yours?'"
    ]
   },
@@ -492,10 +560,11 @@
    "dow": 5,
    "day": "Fri",
    "theme": "Fitness",
-   "feed": "Fitness · weekly progress post (10:00)",
+   "feed": "Fitness · weekly progress post (10:00) + Free Dive Friday episode (18:00)",
    "stories": [
     "10:30 · Share today's post to your Story",
-    "18:00 · Training clip or the week's best set"
+    "18:00 · Training clip or the week's best set",
+    "18:30 · Share Free Dive Friday to your Story"
    ]
   },
   {
